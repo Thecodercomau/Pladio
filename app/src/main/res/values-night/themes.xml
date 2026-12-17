@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.Pladio" parent="android:Theme.Material.NoActionBar" />
+</resources>

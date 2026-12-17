@@ -1,0 +1,25 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+keystore.properties
+*.apk
+*.jks
+*.keystore
+/app/build
+.kotlin/
+
+# Python wheels (desktop test deps belong in a venv, not the repo).
+*.whl
+
+# Design-check hook cache
+.impeccable/
+
+# Local tool folder
+.freebuff/
