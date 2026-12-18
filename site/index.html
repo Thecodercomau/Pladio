@@ -184,22 +184,6 @@
   }
   .sec-head .lead{color:var(--muted);font-size:1.05rem;max-width:62ch}
 
-  /* ---------- Ad player ---------- */
-  .ad-player{
-    margin:2.75rem auto 0;
-    max-width:min(380px,78vw);
-    aspect-ratio:9/16;
-    border-radius:28px;
-    padding:10px;
-    background:linear-gradient(160deg,rgba(229,57,53,.35),rgba(229,57,53,.35));
-    box-shadow:0 30px 80px -30px rgba(229,57,53,.55),0 0 0 1px rgba(255,255,255,.08) inset;
-    transition:transform .35s ease,box-shadow .35s ease;
-  }
-  .ad-player:hover{transform:translateY(-4px);box-shadow:0 40px 90px -30px rgba(229,57,53,.7),0 0 0 1px rgba(255,255,255,.1) inset}
-  .ad-player video{
-    display:block;width:100%;height:100%;
-    border-radius:19px;background:#000;object-fit:cover;
-  }
   /* ---------- Platform cards ---------- */
   .cards{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:2.75rem}
   .platform-card{
@@ -333,7 +317,6 @@
         Pladio
       </a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="#ad">Ad</a>
         <a href="#platform">Platforms</a>
         <a href="#features">Features</a>
       </nav>
@@ -379,23 +362,6 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </span>
           <p><strong>You're on the list!</strong> We'll email you the moment Pladio launches.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= AD ================= -->
-    <section class="ad" id="ad">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <span class="sec-label">Watch the ad</span>
-          <h2>Pladio in <span class="grad">13 seconds.</span></h2>
-          <p class="lead">Our Instagram Reels ad — original beat, live equalizer visuals, and a built-in 10-band EQ you can feel.</p>
-        </div>
-        <div class="ad-player reveal" style="--d:.12s">
-          <video controls playsinline loop muted preload="metadata" aria-label="Pladio ad — watch on Instagram Reels">
-            <source src="/Pladio-Reels-Ad-v2.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
         </div>
       </div>
     </section>
