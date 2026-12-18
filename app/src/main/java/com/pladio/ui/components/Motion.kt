@@ -23,7 +23,6 @@ fun systemAnimationsRemoved(): Boolean = !android.animation.ValueAnimator.areAni
 
 /**
  * A click that sinks a little under the finger and springs back, the way
- * iOS tiles do. Use on cards and tiles; list rows keep their ripple.
  * [shape] is the tile's own, so a remote's focus ring follows its outline.
  */
 @Composable

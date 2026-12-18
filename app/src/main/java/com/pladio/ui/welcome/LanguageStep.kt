@@ -157,7 +157,6 @@ internal fun LanguageStep(
 ) {
     val options = remember(phone) { WelcomeLanguage.options(phone) }
     val reader = WelcomeLanguage.locale(chosen, phone)
-    // On a TV or with a keyboard, the chosen language starts focused, so Enter keeps it.
     val focus = remember { FocusRequester() }
     val inputMode = LocalInputModeManager.current
     LaunchedEffect(Unit) {

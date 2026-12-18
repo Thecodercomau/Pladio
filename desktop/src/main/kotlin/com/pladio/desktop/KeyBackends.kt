@@ -64,7 +64,6 @@ internal class WindowsDataProtection(private val file: File) : KeyBackend {
     }
 }
 
-/** The login keychain on macOS, as a generic password under Pladio's own service name. */
 internal object MacKeychain : KeyBackend {
     override val label = "the macOS Keychain"
     private const val SERVICE = "Pladio Desktop"

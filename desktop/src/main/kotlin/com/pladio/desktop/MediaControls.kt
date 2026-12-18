@@ -17,7 +17,6 @@ import kotlinx.coroutines.launch
 
 /**
  * The system's own media controls, kept in step with the player: the media flyout and lock
- * screen on Windows (SMTC), Now Playing on macOS, and MPRIS on Linux, which the desktop's
  * panel, its media keys and tools like playerctl all speak. Each shows the song, its cover and
  * where it's got to, and sends play, pause, next, previous and seek back here.
  */
@@ -134,7 +133,6 @@ internal interface OtMedia : Library {
     fun otm_stop()
 }
 
-/** SMTC on Windows, Now Playing on macOS, through otmedia. */
 internal object NativeMedia : MediaControls.Backend {
     override val name get() = if (Platform.isWindows()) "Windows media controls" else "macOS Now Playing"
     private var lib: OtMedia? = null

@@ -10,7 +10,6 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class ConnectGroupTest {
-    /** Shared with the web player's tests, so both read each other's messages. */
     private val vectors = Json.parseToJsonElement(javaClass.getResource("/connect/vectors.json")!!.readText()).jsonObject
     private fun v(name: String) = vectors[name]!!.jsonPrimitive.content
     private val fixed = ConnectGroup(ByteArray(32) { 1 })
@@ -40,7 +39,7 @@ class ConnectGroupTest {
         assertEquals(g, ConnectGroup.parse(g.appLink))
         assertEquals(g, ConnectGroup.parse(g.webLink))
         assertEquals(g, ConnectGroup.parse("  ${g.encoded} "))
-        assertEquals(g, ConnectGroup.parse("https://Thecodercomau.github.io/Pladio/player/#/settings/devices?join=${g.encoded}"))
+        assertEquals(g, ConnectGroup.parse("https://pladio.vercel.app/player/#/settings/devices?join=${g.encoded}"))
         assertNull(ConnectGroup.parse("https://example.com/#/settings/devices?join=${g.encoded}"))
         assertNull(ConnectGroup.parse(g.encoded.dropLast(1)))
         assertNull(ConnectGroup.parse("pladio://together/K7QXM2PA9DTE"))

@@ -32,7 +32,6 @@ import okhttp3.Request
  * usable answer wins.
  */
 object LyricsPlus {
-    // The web player's two. prjktla.workers.dev (worker deleted) and the two vercel.app
     // deployments (disabled, 402) only ever failed, and took a share of every lookup.
     private val SERVERS = listOf(
         "https://lyricsplus.binimum.org",
@@ -107,7 +106,6 @@ object LyricsPlus {
         val items = (root["lyrics"] as? JsonArray).orEmpty().filterIsInstance<JsonObject>()
         // Words timed as syllables are used unless the answer says it's timed by line: a
         // "Syllable" answer, or one that doesn't say, lost its words to line sync, where
-        // the web player lit them.
         val wordType = !(root["type"] as? JsonPrimitive)?.contentOrNull.equals("Line", ignoreCase = true)
         val voices = voicesOf(meta?.get("agents") as? JsonObject)
         val lines = items.mapIndexedNotNull { i, item ->

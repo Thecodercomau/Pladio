@@ -181,7 +181,6 @@ object Innertube {
     }
 
     /**
-     * The service worker bootstrap the web player loads before anything else,
      * which is where a fresh visitor id comes from without needing a page.
      * It answers with an anti-hijacking prefix and then plain nested arrays,
      * so the id is found by shape rather than by a path that would rot.
@@ -802,8 +801,6 @@ object Innertube {
          * actually get past: the same client asked again *with* the session
          * cookie is answered `OK` — see [StreamResolver.playerStream]. Both
          * wordings appear on the same track from different clients, which is
-         * why both are matched: the TV and VR clients say "Sign in to confirm
-         * your age", the iOS and Android ones say "This video may be
          * inappropriate for some users."
          */
         val isAgeGate: Boolean

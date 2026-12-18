@@ -16,7 +16,6 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * JioSaavn's 320 kbps AAC for a song, as the phone and the web player find
  * it: the same title, a length within three seconds, a credited person in
  * common, and a file that really is AAC in MP4 at about 320 kbps. It's what
  * plays when no add-on has the song in FLAC, and JavaFX plays it as it is.
@@ -103,7 +102,6 @@ internal object JioSaavn {
         }.filter(String::isNotEmpty)
     }
 
-    /** The search result that is the wanted recording, by the web player's rules (web/app/src/addons/jiosaavn.ts). */
     fun match(results: JSONArray, wanted: Wanted): String? {
         val title = plain(wanted.title)
         val asked = people(wanted.artist)

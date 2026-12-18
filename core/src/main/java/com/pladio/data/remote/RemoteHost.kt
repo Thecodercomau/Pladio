@@ -20,7 +20,6 @@ object LocalNetwork {
 }
 
 /**
- * The TV's end: listens on the home network for the phones in [phones], and for a new phone
  * that holds a live [RemoteInvite]. A paired phone's messages go to [onMessage] (on a thread of
  * its own; the caller moves them to the one it needs); [push] sends something to every phone
  * connected. Nothing is ever sent to a phone that can't prove, with its key, that it is one.
@@ -33,7 +32,6 @@ class RemoteHost(
     private val onControllers: (List<String>) -> Unit = {},
     private val address: () -> String? = LocalNetwork::privateAddress,
     port: Int = RemoteProtocol.DEFAULT_PORT,
-    /** This TV's steady clock, which times an invite's two minutes. */
     private val steady: () -> Long = Lan::steadyMs,
 ) : AutoCloseable {
     private class Controller(val phoneId: String, val name: String, val socket: Socket, val channel: SecureChannel)
@@ -112,7 +110,6 @@ class RemoteHost(
             val offer = invite
             val key = if (pairing) offer?.takeIf { it.valid(steady()) && SecureChannel.hex(it.id) == id }?.token
             else phones.find(id)?.key?.let(PairingCrypto::decode)
-            // An unknown id gets nothing, not even a nonce, so the TV tells a stranger no more than it must.
             key ?: return
 
             val nonce = ByteArray(RemoteHandshake.NONCE_BYTES).also(SecureChannel.random::nextBytes)
@@ -141,7 +138,6 @@ class RemoteHost(
             while (!closed) {
                 when (val m = channel.receive()) {
                     null, is RemoteMessage.Ping, is RemoteMessage.Hello -> Unit
-                    // Only a TV says these; a phone that does is wrong, and ignored.
                     is RemoteMessage.Welcome, is RemoteMessage.Now, is RemoteMessage.PairGranted, is RemoteMessage.PairRequest, is RemoteMessage.Field -> Unit
                     else -> onMessage(m)
                 }
@@ -167,7 +163,6 @@ class RemoteHost(
         const val HANDSHAKE_MS = 4_000
         /** A phone pings every few seconds; this long without a word and it is gone. */
         const val IDLE_MS = 30_000
-        /** As much of a field as goes to the phone: what the TV's search takes. */
         const val MAX_FIELD_TEXT = 200
     }
 }

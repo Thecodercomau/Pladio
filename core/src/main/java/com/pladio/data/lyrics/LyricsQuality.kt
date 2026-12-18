@@ -344,7 +344,6 @@ internal object LyricsQuality {
      * the words: a word is placed by its line, so where the lines fit (as they
      * must, to have got this far) the words do too, and a music video's extra
      * seconds before or after the song had every word-timed source shown a
-     * line at a time where the web player showed the words. Nor is a source
      * that doesn't say what it was timed to: its lines may be another cut's.
      */
     fun wordsTrusted(chosen: Lyrics.Synced, references: List<Lyrics.Synced>, durationMs: Long): Boolean {

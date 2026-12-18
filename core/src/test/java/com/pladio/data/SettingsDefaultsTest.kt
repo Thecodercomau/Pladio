@@ -47,7 +47,6 @@ class SettingsDefaultsTest {
             assertEquals(LyricsSource.entries.toList(), settings.lyrics.ordered.map { it.source })
             assertTrue(settings.lyrics.ordered.all { it.enabled })
         }
-        // The iOS 26 look: Liquid Glass and the dock that minimizes.
         val ui = json.decodeFromString<SettingsState>("{}").ui
         assertEquals(GlassStyle.WEB, ui.glassStyle)
         assertEquals(GLASS_STYLE_VERSION, ui.glassStyleVersion)

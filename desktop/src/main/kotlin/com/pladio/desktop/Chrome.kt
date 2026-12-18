@@ -1017,7 +1017,6 @@ private fun LcdLink(text: String, onClick: () -> Unit) {
  * The column on the right, on the same glass as the sidebar: Now playing (the
  * cover, a few lines of the lyrics, the artist, what's next), the full
  * lyrics, or Up next, with a switch between them at its head. A section
- * coming in fades in with a small rise, as the web player's side panel does.
  */
 @Composable
 internal fun RightPanel(
@@ -1104,7 +1103,6 @@ private fun PanelSwitch(selected: SidePanel, modifier: Modifier, onPick: (SidePa
 private val SWITCH_WEIGHTS = listOf(1.3f, 0.85f, 1f)
 
 /**
- * Up next in the column, as the web player's: where the music is playing
  * from, Clear and AutoPlay, then each song still to come in a 55dp row, its
  * cover, names and length. Under the pointer a row fills softly, a cross over
  * its cover takes it out and its ⋯ menu stands where the length was; a click

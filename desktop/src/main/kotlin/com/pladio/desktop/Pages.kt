@@ -106,7 +106,6 @@ object Pages {
         songsIn(InnertubeParser.parseSearchPage(Innertube.search(query, SearchFilter.SONGS.params)).rows)
             .ifEmpty { songsIn(InnertubeParser.parseSearchPage(Innertube.search(query)).rows) }
 
-    /** A search's answer by kind, as the web player shows it: songs first, then each kind on a row of its own. */
     data class Found(
         val songs: List<Song>,
         val artists: List<ShelfItem>,

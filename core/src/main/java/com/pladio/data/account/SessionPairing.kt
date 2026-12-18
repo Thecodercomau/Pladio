@@ -49,10 +49,8 @@ object PairingCrypto {
  * the payload, so an older phone, which reads only the payload, still signs the device in. The
  * hint carries no secret and has the QR's own trust: whoever shows the code holds its key.
  * So do the device's other addresses ([also]), for a phone that can't reach it at [host]:
- * a TV on both Ethernet and Wi-Fi, say.
  *
  * Each end times the code's two minutes by its own steady clock, from when it made or read the
- * code: the two devices' clocks are never compared, since a TV's is often minutes out. The
  * device, which holds the key, is what stops taking it; [expires] is only written for older phones.
  */
 class PairingOffer private constructor(
@@ -204,7 +202,6 @@ class PairingExtras(val discord: Discord? = null, val lastFm: LastFm? = null) {
  */
 internal object PairingWire {
     const val EXTRAS_WAIT_MS = 2_000
-    /** How long the phone waits for the device's answer: a slow TV saves the session before it says so. */
     const val ANSWER_MS = 10_000
     private const val ACK = "signed-in"
     const val NACK_EXPIRED = "expired"
@@ -305,7 +302,6 @@ class PairingFailed(val reason: Reason) : Exception(reason.name) {
 /**
  * The device's end: listens on every address it has (Wi-Fi and Ethernet both, whichever the
  * phone can reach), for two minutes by its own clock, and takes connections only from the home
- * network. TCP only, no HTTP redirect, DNS or proxy. Nothing is ever sent to a relay or website.
  * [addresses] are this device's own, best first: the first goes in the code where every phone
  * reads it, the rest ride along for newer phones.
  */
@@ -321,7 +317,6 @@ class PairingReceiver(
     init {
         val ordered = addresses().map { it.substringBefore('%') }.filter { Lan.accepts(it) }.distinct()
         val main = Lan.primary(ordered) ?: ordered.firstOrNull() ?: throw PairingFailed(PairingFailed.Reason.NO_NETWORK)
-        // Every interface, not only the one in the code: a phone may reach a TV on its other one.
         server = ServerSocket().apply { bind(InetSocketAddress(0), 8); soTimeout = 1000 }
         offer = try {
             PairingOffer.create(main, server.localPort, take = take, also = ordered - main, steady = steady())

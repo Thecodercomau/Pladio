@@ -161,7 +161,6 @@ internal object Timing {
     const val PAGE = 220
     const val PANEL = 240
 
-    /** Decelerating, as macOS moves things in: fast at first, settling without overshoot. */
     val EaseOut = CubicBezierEasing(0.25f, 0.1f, 0.25f, 1f)
     /** For what leaves: gathers speed so it doesn't linger. */
     val EaseIn = CubicBezierEasing(0.42f, 0f, 1f, 1f)

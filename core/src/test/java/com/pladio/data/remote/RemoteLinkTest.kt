@@ -17,7 +17,6 @@ import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
 
-/** A phone and a TV talking over real sockets on this machine: pairing, control, and what must be refused. */
 class RemoteLinkTest {
     private val phones = PairedPhones(MemoryStorage())
     private val heard = CopyOnWriteArrayList<RemoteMessage>()
@@ -115,7 +114,6 @@ class RemoteLinkTest {
         val c = client()
         c.connect(tv, listOf("127.0.0.1" to host.port))
         await("failed") { c.state.value is RemoteClient.State.Failed }
-        // The TV hung up without hearing a word from it.
         assertTrue(heard.isEmpty())
     }
 
@@ -187,7 +185,6 @@ class RemoteLinkTest {
 
     @Test fun aTvClockThatIsOffDoesntMakeACodeUnreadable() {
         val phone = System.currentTimeMillis()
-        // The TV a minute ahead of the phone, then five minutes behind: both fresh codes all the same.
         for (tv in listOf(phone + 60_000, phone - 300_000)) {
             val read = RemoteInvite.read(inviteLink("192.168.1.20", tv + RemoteInvite.LIFETIME_MS))
             assertTrue("$tv", read is RemoteInvite.Read.Invite)
@@ -210,7 +207,7 @@ class RemoteLinkTest {
     @Test fun eitherScannerKnowsTheOtherCode() {
         val signIn = com.pladio.data.account.PairingOffer.create("192.168.1.20", 40000)
         assertEquals(ScannedCode.SIGN_IN, ScannedCode.of(signIn.link))
-        assertEquals(ScannedCode.SIGN_IN, ScannedCode.of("https://Thecodercomau.github.io/Pladio/pair/#abc"))
+        assertEquals(ScannedCode.SIGN_IN, ScannedCode.of("https://pladio.vercel.app/pair/#abc"))
         assertEquals(ScannedCode.WEB_SIGN_IN, ScannedCode.of("pladio://pair/web#abc"))
         assertEquals(ScannedCode.REMOTE, ScannedCode.of(host.createInvite().link))
         assertEquals(ScannedCode.OTHER_PLADIO, ScannedCode.of("pladio://together/ABCD"))
@@ -232,7 +229,6 @@ class RemoteLinkTest {
     }
 
     @Test fun pairingFallsBackToWhereTheTvAnnouncedItself() {
-        // The code names an address that doesn't answer; the TV announced itself at another.
         val good = host.createInvite()
         val elsewhere = RemoteInvite.parse(
             "pladio://remote/#" + PairingCrypto.encode(
@@ -295,7 +291,6 @@ class RemoteLinkTest {
         await("told on connecting") { late.field.value?.focused == true }
         host.field(RemoteMessage.Field(focused = false))
         await("left") { c.field.value?.focused == false && late.field.value?.focused == false }
-        // Gone when the phone lets go of the TV.
         c.disconnect()
         assertNull(c.field.value)
     }
@@ -310,7 +305,6 @@ class RemoteLinkTest {
     }
 
     @Test fun anOlderPhoneSkipsMessagesItDoesntKnowAndStaysConnected() {
-        // A TV as a newer version would be, saying something this phone has never heard of.
         java.net.ServerSocket(0).use { server ->
             val tvSide = Thread {
                 server.accept().use { s ->

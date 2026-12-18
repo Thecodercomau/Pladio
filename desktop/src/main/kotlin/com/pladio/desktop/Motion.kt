@@ -71,7 +71,6 @@ internal object Motion {
     fun <T> bouncy() = spring<T>(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = 500f)
     fun <T> fade(ms: Int = 220) = tween<T>(ms, easing = FastOutSlowInEasing)
 
-    // The web player's curves (web/app/src/styles/motion.css and tokens.css), so the chrome moves as it does there.
     /** A quick settle with no overshoot: presses, switches, the sidebar folding. */
     val Settle = CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
     /** Material's emphasized decelerate, for things arriving. */
@@ -93,7 +92,6 @@ internal object Motion {
 }
 
 /**
- * The web player's press feedback on a button: it gives a little (to 90%)
  * while held, over 150ms, and settles back. Nothing moves with smooth motion off.
  */
 internal fun Modifier.pressGive(source: MutableInteractionSource, enabled: Boolean = true, to: Float = 0.9f): Modifier = composed {

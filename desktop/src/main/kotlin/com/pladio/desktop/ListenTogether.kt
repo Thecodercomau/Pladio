@@ -73,11 +73,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 /**
- * Listen together, as on the phone and the web player: start a room and share its code, link or
  * QR, or join a friend's; everyone hears what the host plays, in step. The host lets people in,
  * can hand everyone the controls, and can put someone out. Songs picked as a guest go to the
  * room's queue. The room runs over the phone's own protocol (core's RoomSession), so phones, the
- * web player and computers share rooms. Voice notes play on a phone; here they show as a line.
  *
  * On a wide window the room takes two columns: what's playing, who's in and the host's switches
  * on the left; the invite and the chat, which fills its column, on the right. Narrow, one.

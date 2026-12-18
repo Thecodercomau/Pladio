@@ -139,8 +139,7 @@ internal object Addons {
 
     // ---- The published catalog ---------------------------------------------------
 
-    /** Where the website says the owner's server is; the catalog is only ever read from one of these. */
-    private const val CONFIG_URL = "https://Thecodercomau.github.io/Pladio/usage-config.json"
+    private const val CONFIG_URL = "https://pladio.vercel.app/usage-config.json"
     private val CATALOG_HOSTS = setOf("addon-pladio.rethinknow.in", "pladio-usage.create-a-new-site-with-sites.workers.dev")
     private const val REFRESH_MS = 15 * 60_000L
     @Volatile private var lastCheck = 0L
@@ -180,7 +179,6 @@ internal object Addons {
      * Folds in what the owner publishes; quiet on failure, the list as it was
      * keeps working. As on the phone, the signed configuration from the
      * owner's server (its /control/ page) decides; only when it carries no
-     * list is the older catalog behind the website's usage address asked.
      */
     suspend fun syncPublished(force: Boolean = false): Boolean = withContext(Dispatchers.IO) {
         if (!force && System.currentTimeMillis() - lastCheck < REFRESH_MS) return@withContext true
@@ -230,7 +228,6 @@ internal object Addons {
 
     private fun artists(s: String) = s.split(Regex(",| & | feat\\.? | featuring | ft\\.? ", RegexOption.IGNORE_CASE)).map(::normal).filter(String::isNotEmpty)
 
-    /** The web player's rule (web/shared/src/addons/protocol.ts): the same title, every asked artist credited, within three seconds. */
     fun matches(wanted: JioSaavn.Wanted, track: AddonTrack): Boolean {
         val length = track.durationMs / 1000.0
         if (wanted.durationSec <= 0 || length <= 0 || abs(wanted.durationSec - length) > 3) return false
@@ -313,7 +310,6 @@ internal object Addons {
 }
 
 /**
- * Verifying this computer for Pladio's own add-on, as the web player does
  * (web/app/src/addons/verification.ts): a key made here, approved once from
  * the official app on the listener's phone, then every request to that server
  * signed with it. Access lasts up to 12 hours; the key never leaves this computer.

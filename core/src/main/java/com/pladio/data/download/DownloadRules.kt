@@ -2,7 +2,6 @@ package com.pladio.data.download
 
 /**
  * A device's own rules for downloads, over the app's settings. The watch sets these: regular
- * quality only, Wi-Fi it has asked for (Wear OS turns Wi-Fi off while Bluetooth to the phone is
  * up), and room left on its small storage. The phone sets nothing and goes by its settings.
  */
 object DownloadRules {

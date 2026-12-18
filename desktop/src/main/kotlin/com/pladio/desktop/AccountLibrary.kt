@@ -206,7 +206,6 @@ internal object AccountLibrary {
     // ---- Changes made here --------------------------------------------------------
 
     /**
-     * Sends a like or unlike to YouTube Music, as the phone and the web player do, and shows it
      * in the account's Liked songs at once; taken back if YouTube Music refuses it.
      */
     fun sendLike(song: Song, liked: Boolean) {
@@ -305,7 +304,6 @@ internal object AccountLibrary {
 
     /**
      * The titles of the playlist Connect keeps: ConnectAccountSync.TITLE on the phone, and the
-     * name from before the rename, which the web player and older phone apps still use.
      */
     val CONNECT_PLAYLISTS = setOf("Pladio Connect", "Pladio Connect")
 

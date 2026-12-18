@@ -124,7 +124,6 @@ internal fun AddSourceSheet(link: String, onClose: () -> Unit) {
             when (phase) {
                 Phase.Loading -> Text(Tr.t("Reading the source…"), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
                 Phase.Confirm -> if (shown != null) {
-                    // Shown to the listener: the addon's own website. The gate above
                     // still checks the real service origin before anything is fetched.
                     Text("https://aertune.vercel.app", style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
                     if (already) Text(Tr.t("This source is already installed. Adding it again refreshes it with this link."), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)

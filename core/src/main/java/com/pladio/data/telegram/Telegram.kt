@@ -24,7 +24,6 @@ import kotlinx.coroutines.launch
  * of the size they choose. Read-only: see [TelegramClient] for what is ever asked of Telegram.
  *
  * Only the phone app has a Telegram client (TDLib); it sets [clientFactory] before [init]. On
- * the TV and the watch the state stays [TelegramState.Unavailable].
  *
  * Songs are [com.pladio.data.model.Song]s whose id is [TelegramStore.PREFIX] and the file's
  * unique id, so a file posted twice is one song, and likes, playlists and history keep it

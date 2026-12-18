@@ -491,7 +491,6 @@ data class PlaybackSettings(
     val smartShuffle: Boolean = true,
     val stopOnTaskRemoved: Boolean = true,
     /**
-     * TV: pause when Pladio leaves the screen (Home pressed, another app opened), keeping the
      * queue where it is. Off by default, so music carries on in the background as before (#137).
      */
     val pauseWhenLeaving: Boolean = false,
@@ -607,7 +606,6 @@ data class InterfaceSettings(
     val playlistList: Boolean = false,
     /** Playlists pinned to the top of Library, first pinned first: a local playlist's id, or a YouTube Music browse id. */
     val pinnedPlaylists: List<String> = emptyList(),
-    /** The phone as a TV remote: how far the TV's cursor moves for a finger's move, 0.5 to 2.5 times. */
     val remotePointerSpeed: Float = 1f,
     /** Two fingers drag the page along with them, as on a phone; off, the other way. */
     val remoteNaturalScroll: Boolean = true,
@@ -615,10 +613,8 @@ data class InterfaceSettings(
     val remoteTapToClick: Boolean = true,
     /** The remote opens on the trackpad; off, on the buttons. The last one used is kept. */
     val remoteStartOnTrackpad: Boolean = true,
-    /** The phone's volume buttons change the TV's volume while the remote is open. */
     val remoteVolumeKeys: Boolean = true,
     /**
-     * Lite mode: the same pages and layout, without the effects a TV or an older phone
      * can't draw smoothly (glass, blur, glows, moving and animated covers, canvases),
      * and fewer shelves on Home. Turned on once by itself on those devices.
      */
@@ -902,7 +898,6 @@ enum class SheetStyle(val label: String, val summary: String) {
  */
 @Serializable
 enum class GlassStyle(val label: String, val summary: String) {
-    /** The web player's Liquid Glass, the one the Poster layout was made with. */
     WEB("Liquid Glass", "Clear glass, lightly blurred, that bends and brightens what's behind it at the edges, with a lit rim (Android 13+)"),
     /** Called Liquid once, and the default before [WEB]. */
     LIQUID("Frosted", "Softly frosted glass whose edges bend and split the light, with a bright rim (Android 13+)"),

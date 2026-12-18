@@ -25,7 +25,6 @@ import org.json.JSONObject
  * On Windows 11 the window can also be backed by Mica or Acrylic, DWM's own materials.
  *
  * Everything here goes through JNA to user32 and dwmapi. Anything that fails leaves the window
- * as it was, and on Linux and macOS none of it is touched.
  */
 internal object WindowsFrame {
     val isWindows = System.getProperty("os.name").orEmpty().startsWith("Windows", ignoreCase = true)

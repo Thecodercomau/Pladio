@@ -137,7 +137,6 @@ dependencies {
     // Services, library, settings and the player service, shared with the watch app.
     implementation(project(":core"))
 
-    // ---- QR codes: the Listen together invite and the TV's sign-in code, drawn and read. No Android parts. ----
     implementation("com.google.zxing:core:3.5.4")
     // ---- The camera for scanning a QR code in the app (no Google services). ----
     implementation("androidx.camera:camera-camera2:1.4.2")

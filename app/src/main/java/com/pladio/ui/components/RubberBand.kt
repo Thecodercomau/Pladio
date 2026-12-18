@@ -25,7 +25,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
- * iOS-style overscroll: pulling past the end of a list moves the content
  * with growing resistance, letting go springs it back, and a fling that hits
  * the end gives a small bounce. Replaces Android's stretch effect app-wide
  * through [LocalOverscrollFactory].

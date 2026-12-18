@@ -5,7 +5,6 @@ plugins {
 }
 
 /*
- * What the phone, TV and watch apps share: YouTube Music and the other
  * services, the library and settings, downloads, and the player service.
  * No UI lives here.
  *

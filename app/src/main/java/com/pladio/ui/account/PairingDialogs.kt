@@ -39,14 +39,11 @@ import kotlinx.coroutines.withContext
 /** Holds only an unapproved QR offer. Receiving an intent never sends credentials. */
 object PairingLinks {
     val pending = MutableStateFlow<PairingOffer?>(null)
-    /** A watch's or TV's pairing code, waiting for the person to add it. */
     val watch = MutableStateFlow<com.pladio.data.connect.WatchCode?>(null)
-    /** The web player's "Sign in with your phone" code, waiting for approval. */
     val pendingWeb = MutableStateFlow<WebShareOffer?>(null)
     /** Why the last sign-in code scanned couldn't be used, until it's read. */
     val problem = MutableStateFlow<String?>(null)
     /**
-     * The web player's codes already put away (signed in, cancelled or swiped down), by tag:
      * the same link coming in again doesn't bring its sheet back. A fresh code has a new key,
      * so a new tag.
      */
@@ -61,7 +58,7 @@ object PairingLinks {
             return true
         }
         val own = uri.scheme == "pladio" && uri.host == "pair"
-        val site = uri.scheme == "https" && uri.host == "Thecodercomau.github.io" && uri.path == "/Pladio/pair/"
+        val site = uri.scheme == "https" && uri.host == "pladio.vercel.app" && uri.path == "/pair/"
         if (!own && !site) return false
         // Opened again from Recents, Android hands back the link the app was first opened
         // with: a code already dealt with (or run out), not a new scan.
@@ -85,7 +82,6 @@ object PairingLinks {
     }
     fun dismiss() { pending.value = null }
 
-    /** Puts [offer]'s sheet away for good: only a fresh code from the web player opens one again. */
     fun dismissWeb(offer: WebShareOffer? = pendingWeb.value) {
         if (offer == null) return
         synchronized(doneWeb) { doneWeb[offer.tag] = Unit }
@@ -95,9 +91,7 @@ object PairingLinks {
 }
 
 /**
- * A watch's or TV's code was scanned: adds it to this phone's devices, and
  * signs it in to YouTube Music too if the person ticks that (ticked at first
- * for a TV, which is mostly there to play the account's music).
  */
 @Composable
 fun ConfirmWatch() {
@@ -127,7 +121,6 @@ fun ConfirmWatch() {
                     try {
                         val name = com.pladio.data.connect.Connect.addWatch(current, withAccount)
                         if (name != null) {
-                            // A TV's code also pairs this phone as its trackpad, when both are on one Wi-Fi.
                             current.remoteInvite?.let { pairTrackpad(context, it) }
                             status = null
                             PairingLinks.dismissWatch()
@@ -144,7 +137,6 @@ fun ConfirmWatch() {
 }
 
 /**
- * Pairs this phone as the TV's trackpad with the invite that came in the TV's pairing code.
  * Best effort: it needs the same Wi-Fi, and Connect already works without it.
  */
 private suspend fun pairTrackpad(context: android.content.Context, link: String) {
@@ -267,7 +259,6 @@ fun ConfirmPairing() {
     val account by AccountStore.account.collectAsState()
     val scope = rememberCoroutineScope()
     val context = androidx.compose.ui.platform.LocalContext.current
-    // TVs announcing themselves on this network: if none of the code's addresses answers, the TV
     // may still answer at the one it announced (its sign-in code listens on all of them).
     val discovery = remember { TvDiscovery(context) }
     DisposableEffect(discovery) { discovery.start(); onDispose { discovery.stop() } }
@@ -320,7 +311,6 @@ fun ConfirmPairing() {
 }
 
 /**
- * The web player's code: it has no YouTube Music session to take (it uses the browser's own),
  * only the integrations it asks for, sealed for the Pladio extension in that browser.
  */
 @Composable

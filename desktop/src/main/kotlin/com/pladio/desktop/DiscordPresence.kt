@@ -73,7 +73,6 @@ object DiscordPresence {
     val status: StateFlow<Status> = _status.asStateFlow()
 
     /**
-     * How the card reads, as the web player sets it: the status line led by the song (or by
      * Pladio), and its two buttons, each with the words the listener chose.
      */
     data class Card(

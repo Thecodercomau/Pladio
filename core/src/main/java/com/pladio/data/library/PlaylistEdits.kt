@@ -138,7 +138,6 @@ object PlaylistMerge {
 
     /**
      * [local] brought up to date with [remote], for changes made on YouTube
-     * Music itself (another app, the website):
      *
      *  - songs there that aren't here are added at the end, in its order;
      *  - songs here that were on YouTube Music (they have a set-video-id) and

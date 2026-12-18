@@ -6,15 +6,15 @@ brand
 
 ## Users
 
-People who listen to a lot of music on Android and want the YouTube Music catalogue without ads, sign-in or a subscription. Many arrive from GitHub, Reddit, Telegram or a friend's link on a phone, often in India, and decide within a minute whether to install an APK from outside the Play Store. A smaller group comes for the TV app, the desktop app, the browser player or the early iPhone build. The project owner also uses the site's private usage dashboard to follow installs and plays.
+People who listen to a lot of music on Android and want the YouTube Music catalogue without ads, sign-in or a subscription. Many arrive from GitHub, Reddit, Telegram or a friend's link on a phone, often in India, and decide within a minute whether to install an APK from outside the Play Store. A smaller group listens on Windows through the desktop app.
 
 ## Product Purpose
 
-The website explains what Pladio is, shows it working, and gets the right build onto the visitor's device with as little doubt as possible. Success is a visitor who understands the app in a few seconds, trusts the download (open source, release notes, clear install steps), and installs it. The web player at /player/ lets people listen in the browser straight away.
+Pladio plays music from YouTube Music and other sources on Android and Windows. Success is a listener who understands the app in a few seconds, trusts the download (open source, release notes, clear install steps), and installs it.
 
 ## Brand Personality
 
-Calm, precise, generous. The app is the star; the site stays quiet around it, the way a good audio product page lets the sound speak. Confident without shouting, plain words, no marketing fog. The coral brand colour appears with intent, not everywhere.
+Calm, precise, generous. The app is the star. Confident without shouting, plain words, no marketing fog. The coral brand colour appears with intent, not everywhere.
 
 ## Anti-references
 

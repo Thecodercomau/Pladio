@@ -19,7 +19,6 @@ import com.pladio.playback.QueueStore
 object Core {
     /**
      * [phone] is false on the watch, which leaves out what only the phone
-     * and TV app does: new-release alerts, update checks and usage counts.
      */
     @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
     fun init(app: Application, phone: Boolean = true, form: String = if (phone) "phone" else "tv") {

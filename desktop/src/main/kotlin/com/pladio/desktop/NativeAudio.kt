@@ -34,8 +34,6 @@ internal interface OtAudio : Library {
 }
 
 /**
- * The sound output through miniaudio: WASAPI on Windows, Core Audio on macOS,
- * PulseAudio (and PipeWire through it) or ALSA on Linux. Null when the library
  * didn't build or won't load here; the app then plays through Java Sound.
  *
  * -Dpladio.audio=null uses miniaudio's silent backend, which plays in real

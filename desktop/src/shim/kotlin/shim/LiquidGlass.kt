@@ -1,4 +1,3 @@
-// The desktop's Liquid Glass, as the web player draws it (web/app/src/lib/liquidGlass.ts and the
 // .glass-pill[data-liquid] rules): what's behind is bent strongly at the rim, as through a thick
 // rounded slab, only lightly blurred, its colours lifted, under a thin film with light across the
 // top and a rim lit brightest at the top left. See [liquidGlass].
@@ -244,7 +243,6 @@ private val DRAWING = runCatching { HazeArea::class.java.methods.firstOrNull { i
 /**
  * The lens: within [bezel] of the rounded rim, the backdrop is sampled from further in along the
  * rim's normal on a circular profile (barely at the bezel's inner side, steeply at the edge), as
- * the web player's displacement map does; red and blue a little apart where it bends most.
  */
 private val LENS = RuntimeEffect.makeForShader(
     """
@@ -283,7 +281,6 @@ private val LENS = RuntimeEffect.makeForShader(
     """.trimIndent(),
 )
 
-/** Saturation 1.8 and a touch brighter, as the web player's backdrop-filter. */
 private val LIFT: ColorFilter = run {
     val s = 1.8f
     val (lr, lg, lb) = Triple(0.2126f, 0.7152f, 0.0722f)

@@ -67,7 +67,6 @@ internal fun PageSelectionBar(page: Any?, modifier: Modifier = Modifier) {
 }
 
 /**
- * What can be done with the songs picked, on a frosted capsule as the web player's menus are
  * made: how many, Select all, and Play, Play next, Add to queue, Add to a playlist (yours here
  * and, signed in, your YouTube Music ones), Like or Unlike, and, on your own playlist, Remove.
  * In a room the songs can go to the room's queue. The queue's own selection plays the picked

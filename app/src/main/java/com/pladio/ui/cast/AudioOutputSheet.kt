@@ -40,7 +40,6 @@ import com.pladio.ui.theme.AppIcons
 /**
  * Where the sound goes, in one place: this phone or the headphones plugged
  * into it, the person's other devices (Connect) to move the music to, a
- * Chromecast or TV to cast to, and the audio pipeline for the full signal
  * path. Cast and the pipeline each open their own sheet; [onDevices] opens
  * the settings for the person's devices.
  */

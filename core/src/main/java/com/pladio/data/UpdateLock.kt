@@ -24,7 +24,6 @@ import okhttp3.Request
  * updated. Two releases behind is still fine; the ordinary update prompt
  * offers those.
  *
- * The releases come from the list the website publishes (pages.yml writes
  * releases.json), which has no rate limit, with GitHub's API as the fallback.
  * What a check found is kept, so the lock holds offline; a check that can't
  * reach either changes nothing, and a phone that has never checked is never
@@ -33,7 +32,7 @@ import okhttp3.Request
 object UpdateLock {
     /** How many releases the installed version may trail the newest one by. */
     const val MAX_BEHIND = 2
-    private const val SITE_LIST = "https://Thecodercomau.github.io/Pladio/releases.json"
+    private const val SITE_LIST = "https://pladio.vercel.app/releases.json"
     private const val API_LIST = "https://api.github.com/repos/Thecodercomau/Pladio/releases?per_page=20"
     private const val EVERY_MS = 60L * 60 * 1000
     private const val PREFS = "update-lock"
@@ -75,7 +74,6 @@ object UpdateLock {
         val releases = list.mapNotNull { it as? JsonObject }
             .filter { r -> r.bool("draft") != true && r.bool("prerelease") != true }
             .mapNotNull { r -> UpdateCheck.parse(r, Build.SUPPORTED_ABIS.toList())?.let { it to r } }
-            // Only Android releases count: a tag with no APK (the iPhone build's) isn't one.
             .filter { (release, _) -> release.apk != null && release.version.firstOrNull()?.isDigit() == true }
         if (releases.isEmpty()) return@withContext
         val versions = releases.map { it.first.version }

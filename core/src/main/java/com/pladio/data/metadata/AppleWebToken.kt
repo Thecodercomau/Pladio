@@ -8,7 +8,6 @@ import kotlinx.coroutines.sync.withLock
 import okhttp3.Request
 
 /**
- * The token Apple Music's web player uses for its catalogue reads, taken
  * from the player's own script (as BitChord does). Apple answers 401 unless
  * the request also says it comes from music.apple.com, so [request] sets
  * both. Shared by the Apple lyrics lookup and the animated covers.

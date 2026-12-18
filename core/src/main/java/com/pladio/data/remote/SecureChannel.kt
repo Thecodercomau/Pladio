@@ -11,8 +11,6 @@ import java.nio.charset.StandardCharsets.UTF_8
 import java.security.SecureRandom
 
 /**
- * Messages between a phone and a TV, one way each, sealed with AES-GCM under the key the two
- * share. Each frame is bound to this connection's [nonce] (chosen fresh by the TV) and its
  * position in the stream, so a recorded frame can't be played back later or out of order.
  * Whoever can seal a frame that opens holds the key; that is how each side knows the other.
  */
@@ -21,7 +19,6 @@ internal class SecureChannel(
     output: OutputStream,
     private val key: ByteArray,
     private val nonce: ByteArray,
-    /** What this side's frames are called ("s2c" from the TV, "c2s" from the phone), and the other side's. */
     private val outgoing: String,
     private val incoming: String,
 ) {

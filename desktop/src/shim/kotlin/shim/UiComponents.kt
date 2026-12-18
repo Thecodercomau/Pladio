@@ -38,7 +38,6 @@ val LocalBackdrop = staticCompositionLocalOf<Any?> { null }
 fun liquidGlassOn(): Boolean = false
 
 /**
- * The phone's glass: Liquid Glass, as the web player's (the Liquid Glass style, the default),
  * with blur on; Frosted (once called Liquid) is the frost alone here, as the desktop has no
  * lens for Apple's look: what's behind, blurred through Haze, with the same hairline edge.
  * Solid with blur reduced or with nothing behind to blur.

@@ -15,7 +15,6 @@ internal data class TrackpadConfig(
 )
 
 /**
- * What a finger or two or three on the trackpad mean, turned into messages for the TV:
  *
  *  - one finger moves the cursor (faster when it moves faster); a quick tap clicks
  *  - holding one finger still, then moving it, drags: the button goes down until it lifts

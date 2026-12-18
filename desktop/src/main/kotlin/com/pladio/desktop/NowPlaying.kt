@@ -1020,7 +1020,6 @@ private fun MoreButton(song: Song) {
                 .clickable(interactionSource = press, indication = FocusRing(CircleShape)) { open = true },
             contentAlignment = Alignment.Center,
         ) { Icon(Glyph.More, "More", Modifier.size(22.dp)) }
-        // The same actions as a song's right-click menu, as on the web player.
         val actions = songActions(song) { adding = true }
         DropdownMenu(open, onDismissRequest = { open = false }) {
             actions.forEach { a ->

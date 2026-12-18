@@ -20,9 +20,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * Signing a TV in with the phone, both ends in this process over real sockets: the TV's
  * [PairingReceiver] shows a code, the phone reads its link as a scan would and [PairingSender]
- * hands the session over; then the TV's [AccountStore] is signed in, and still is after a restart.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], application = android.app.Application::class)
@@ -41,7 +39,6 @@ class SessionPairingTest {
         while (AccountStore.signedIn.value) AccountStore.signOut()
     }
 
-    /** The phone's reading of the link in the TV's QR code, as Android's Uri would split it. */
     private fun scan(link: String, steady: Long = Lan.steadyMs()): PairingOffer {
         val uri = URI(link)
         val query = uri.rawQuery.orEmpty().split('&').filter { '=' in it }.associate { it.substringBefore('=') to it.substringAfter('=') }
@@ -68,7 +65,6 @@ class SessionPairingTest {
     }
 
     @Test fun thePhoneTriesEveryAddressTheTvGave() {
-        // The TV's main address answers nobody (another interface, a Wi-Fi Direct one, say); its other one works.
         val tv = PairingReceiver(addresses = { listOf("10.255.255.1", "127.0.0.1") })
         assertEquals("10.255.255.1", tv.offer.host)
         val read = scan(tv.offer.link)
@@ -81,7 +77,6 @@ class SessionPairingTest {
     }
 
     @Test fun anAddressTheTvAnnouncedIsTriedToo() {
-        // A code from an older TV names one address only, and it doesn't answer; the TV announced itself here.
         val tv = PairingReceiver(addresses = { listOf("127.0.0.1") })
         val read = scan(tv.offer.link)
         var got: String? = null
@@ -96,14 +91,12 @@ class SessionPairingTest {
 
     @Test fun skewedClocksDontMatter() {
         val wall = System.currentTimeMillis()
-        // The TV's clock a minute ahead of the phone's, then five minutes behind.
         for (tvClock in listOf(wall + 60_000, wall - 300_000)) {
             val code = PairingOffer.create("192.168.1.20", 40000, now = tvClock)
             val read = PairingOffer.parse(code.payload, now = wall)
             assertTrue(read.valid())
             assertEquals("192.168.1.20", read.host)
         }
-        // And end to end, whatever the TV's wall clock says.
         val tv = PairingReceiver(addresses = { listOf("127.0.0.1") })
         val served = background { tv.receive { true } }
         PairingSender.send(scan(tv.offer.link), cookie)
@@ -117,7 +110,6 @@ class SessionPairingTest {
         val served = background { tv.receive { fail("signed in with a code that ran out"); true } }
         now = PairingOffer.LIFETIME_MS
         assertEquals(PairingFailed.Reason.EXPIRED, (served.failure() as PairingFailed).reason)
-        // The phone still thinks it has time (it read the code just now), but the TV has gone.
         val e = runCatching { PairingSender.send(read, cookie) }.exceptionOrNull() as PairingSender.Failed
         assertEquals(PairingSender.Failed.Reason.NOT_LISTENING, e.reason)
     }
@@ -151,7 +143,6 @@ class SessionPairingTest {
         var now = 0L
         val tv = PairingReceiver(addresses = { listOf("127.0.0.1") }, steady = { now })
         val served = background { tv.receive { fail("signed in with another code's key"); true } }
-        // Another code's key, at this TV's address: the code the phone kept from last time.
         val stale = PairingOffer.create("127.0.0.1", tv.offer.port)
         val e = runCatching { PairingSender.send(stale, cookie) }.exceptionOrNull() as PairingSender.Failed
         assertEquals(PairingSender.Failed.Reason.REJECTED, e.reason)

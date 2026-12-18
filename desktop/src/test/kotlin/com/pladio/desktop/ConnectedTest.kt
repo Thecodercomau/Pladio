@@ -21,7 +21,6 @@ import org.junit.Test
 class ConnectedTest {
     @Test
     fun lastFmSignsTheSortedParametersWithTheSecret() {
-        // The same values the web player's test checks, from Python's hashlib.
         assertEquals(
             "d5e55eb18d690865ef3a94b29d378d0a",
             LastFmDesktop.signature(

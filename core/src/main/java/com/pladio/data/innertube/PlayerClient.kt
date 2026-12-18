@@ -69,7 +69,6 @@ data class PlayerClient(
                 "(KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"
 
         /**
-         * iPhone YouTube, and the one that carries the session in practice: it
          * is answered without a login, without a proof of origin token and
          * without a signature timestamp, and it returns plain `url` fields —
          * so a stream is one POST away with no player JavaScript in the path.
@@ -214,7 +213,6 @@ data class PlayerClient(
         )
 
         /**
-         * TV Cobalt v7 — the most reliable client for flagged IPs. No PO Token
          * needed, no login required. Uses cookie-based auth when available.
          */
         val TVHTML5 = PlayerClient(
@@ -231,9 +229,7 @@ data class PlayerClient(
          * be dressed as that client whatever produced the URL — including the
          * extraction failsafe, which picks a client of its own choosing.
          *
-         * Falls back to [IOS] when the URL names a client we don't model: it is
          * what mints most of them here, and being approximately right beats
-         * sending a smart TV's headers for a URL an iPhone asked for.
          */
         fun forStreamUrl(url: String): PlayerClient {
             val parsed = url.toHttpUrlOrNull() ?: return IOS

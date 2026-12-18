@@ -172,7 +172,6 @@ internal class ConnectSession(
     private val took: Long = 0,
     /**
      * A remote-control key or text ([REMOTE_KEY] or [REMOTE_TEXT] with its word) sent to this
-     * device: true when it was taken. Only a TV takes them; elsewhere they're refused.
      */
     private val remoteInput: (action: String, word: String) -> Boolean = { _, _ -> false },
 ) {
@@ -435,7 +434,6 @@ internal class ConnectSession(
     fun playNextOn(deviceId: String, tracks: List<CTrack>) = command(deviceId, "playNext", tracks = tracks.take(ConnectMsg.MAX_QUEUE))
 
     /**
-     * A remote-control key or text for [deviceId] (a TV), as its own remote would send it. Sent
      * and not waited on: a press that got lost is pressed again, and saying so would only nag.
      */
     fun remoteTo(deviceId: String, action: String, word: String) {
@@ -870,11 +868,8 @@ internal class ConnectSession(
     private fun newId() = UUID.randomUUID().toString().take(12)
 
     companion object {
-        /** A remote-control key sent to a TV; its word is the key's name, ":r" added for a held one. */
         const val REMOTE_KEY = "remoteKey"
-        /** Text typed on the phone for a TV's search; its word is the text. */
         const val REMOTE_TEXT = "remoteText"
-        /** How long typed text sent to a TV may be. */
         const val REMOTE_TEXT_MAX = 500
         /** How often a device left in a former group is told again where the others went. */
         const val FORWARD_MS = 60_000L

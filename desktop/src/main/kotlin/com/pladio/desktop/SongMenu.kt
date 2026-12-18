@@ -114,7 +114,6 @@ internal fun NoticePill(modifier: Modifier = Modifier) {
 internal data class SongAction(val label: String, val icon: ImageVector, val group: Int = 0, val run: () -> Unit)
 
 /**
- * What can be done with [song], as on the phone and the web player: play it next or last,
  * a radio from it, like it, add it to a playlist, go to its artist or album, copy its link.
  * [queueIndex] is its place when it's a row of the queue, which adds moving and removing it.
  */
@@ -174,7 +173,6 @@ internal fun copyText(text: String) {
 }
 
 /**
- * [content] with [song]'s actions in the web player's menu on a right click, opening at the
  * pointer, or from the keyboard with the menu key or Shift+F10 while the row has focus; and the
  * add-to-playlist menu they can open, in the same place.
  */
@@ -363,7 +361,6 @@ internal fun ListMoreButton(songs: List<Song>, link: String?, size: androidx.com
     }
 }
 
-/** The mouse wheel over a volume control turns it up and down, as on the web player. */
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 internal fun Modifier.volumeWheel(): Modifier = this.onPointerEvent(androidx.compose.ui.input.pointer.PointerEventType.Scroll) { e ->
     val dy = e.changes.firstOrNull()?.scrollDelta?.y ?: return@onPointerEvent

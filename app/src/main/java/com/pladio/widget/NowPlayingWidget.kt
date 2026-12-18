@@ -353,7 +353,6 @@ open class NowPlayingWidget : AppWidgetProvider() {
         }
 
         /**
-         * The Retro TV: the cover on its screen with the song's name along the bottom, or colour
          * bars before anything has played; previous, play or pause, and next.
          */
         private fun applyTv(views: RemoteViews, context: Context, state: State, cover: Bitmap?, empty: Boolean) {
@@ -510,7 +509,6 @@ open class NowPlayingWidget : AppWidgetProvider() {
 class AlbumArtWidget : NowPlayingWidget()
 class StudioWidget : NowPlayingWidget()
 
-/** The song's cover on a little retro TV, with previous, play/pause and next keys. */
 class TvWidget : NowPlayingWidget()
 
 /**

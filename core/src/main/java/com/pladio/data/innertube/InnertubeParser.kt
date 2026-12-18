@@ -1210,7 +1210,6 @@ object InnertubeParser {
 
     /**
      * The editorial blurb YouTube Music writes for a release or an artist —
-     * "About the album" / "About the artist" on the web player.
      *
      * It arrives as its own shelf (`musicDescriptionShelfRenderer`) on a
      * current-layout page, but the field also turns up directly on the

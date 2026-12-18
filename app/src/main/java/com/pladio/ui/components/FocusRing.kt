@@ -23,7 +23,6 @@ val LocalFocusRingColor = staticCompositionLocalOf { Color.White }
 
 /**
  * For clickables that show their press another way (a scale, a glow): no
- * ripple, only a ring in [shape] while a TV remote or keyboard has them
  * focused. A finger never focuses them, so on a phone it's never seen.
  */
 class FocusRing(private val shape: Shape) : IndicationNodeFactory {

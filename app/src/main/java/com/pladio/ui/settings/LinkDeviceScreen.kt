@@ -77,7 +77,6 @@ internal enum class LinkTarget(val label: String, val iconRes: Int) {
 /**
  * Link a device: one place for everything that reaches past this phone.
  * A row of devices at the top picks one; under it, that device's steps in
- * order, each with the button that does it. Signing a TV in, the web player,
  * casting, listening together and the watch app all start from here.
  */
 @Composable
@@ -93,8 +92,6 @@ fun LinkDeviceScreen(
     var target by rememberSaveable { mutableStateOf(LinkTarget.TV) }
     var casting by remember { mutableStateOf(false) }
     var scanning by remember { mutableStateOf(false) }
-    // The TV's code read here goes the same way as one scanned with the phone's camera app:
-    // a sign-in code asks to approve, the TV's pair-a-phone code goes to the remote, any other
     // Pladio link opens.
     if (scanning) com.pladio.ui.account.QrScannerDialog(onDismiss = { scanning = false }) { text ->
         scanning = false
@@ -106,7 +103,6 @@ fun LinkDeviceScreen(
                 com.pladio.ui.remote.RemoteCodes.pending.value = text.trim()
                 onRemote()
             }
-            // A watch's or TV's devices code asks to add it; any other Pladio link opens.
             com.pladio.data.remote.ScannedCode.OTHER_PLADIO ->
                 if (!com.pladio.ui.account.PairingLinks.receive(view)) com.pladio.ui.Links.receive(view)
             com.pladio.data.remote.ScannedCode.NOT_PLADIO ->
@@ -241,7 +237,6 @@ fun LinkDeviceScreen(
     }
 }
 
-/** The steps for a TV: the TV shows a code and this phone signs it in. */
 @Composable
 private fun TvSteps(
     signedIn: Boolean,

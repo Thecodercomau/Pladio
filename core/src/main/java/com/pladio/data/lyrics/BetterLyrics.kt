@@ -18,7 +18,6 @@ import okhttp3.Request
  * sources answer.
  *
  * Its Portato route answers the same query from QQ Music's karaoke files,
- * timed word by word too, as the web player asks it.
  */
 internal object BetterLyrics {
     private const val API = "https://lyrics-api.boidu.dev/getLyrics"

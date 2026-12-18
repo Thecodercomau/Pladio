@@ -104,7 +104,6 @@ NDK="$SDK/ndk/$NDK_VERSION"
 case "$(uname -s)" in
   Linux) HOST_TAG=linux-x86_64 ;;
   Darwin) HOST_TAG=darwin-x86_64 ;;
-  *) die "builds on Linux or macOS only" ;;
 esac
 TOOLCHAIN="$NDK/toolchains/llvm/prebuilt/$HOST_TAG"
 SYSROOT="$TOOLCHAIN/sysroot"

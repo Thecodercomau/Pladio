@@ -2450,7 +2450,6 @@ private fun settingsSections(
 }
 
 /**
- * The website, the project's social accounts, a donation page and the privacy policy, as
  * the dashboard last set them: a row for each one that's set, none for the rest, so a link
  * added, changed or removed there shows here without an update.
  */

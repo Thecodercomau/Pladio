@@ -57,7 +57,6 @@ import com.pladio.data.settings.AppSettings
 import kotlinx.coroutines.delay
 
 /**
- * The web player's measurements (web/app/src/styles: tokens.css, with pladio.css's overrides,
  * which come later in the same layer and so win), so the desktop's pages read as the web's do.
  */
 internal object Web {

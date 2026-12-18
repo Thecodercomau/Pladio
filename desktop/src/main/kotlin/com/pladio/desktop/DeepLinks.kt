@@ -18,7 +18,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
  *
  *     pladio://song/dQw4w9WgXcQ
  *     pladio://album/MPREb_…        pladio://artist/UC…        pladio://playlist/PL…
- *     pladio://together/K7QXM2PA9DTE  (and the website's invite link, as the phone reads it)
  */
 internal object DeepLinks {
     sealed interface Target {
@@ -67,7 +66,6 @@ internal object DeepLinks {
 
     /**
      * Makes this app the one that opens pladio:// links, for this user only, pointing at
-     * wherever it runs from now (an installer's copy, the portable zip, an AppImage). On macOS
      * the app's Info.plist claims the scheme and the system hands links over itself.
      */
     fun register() {
@@ -95,7 +93,6 @@ internal object DeepLinks {
         Advapi32Util.registrySetStringValue(WinReg.HKEY_CURRENT_USER, "$root\\shell\\open\\command", "", command)
     }
 
-    /** The .desktop entry Linux uses to find who opens pladio:// links. */
     internal fun desktopEntry(exec: String) = """
         [Desktop Entry]
         Type=Application
@@ -119,7 +116,6 @@ internal object DeepLinks {
         runCatching { ProcessBuilder("update-desktop-database", dir.absolutePath).redirectErrorStream(true).start().waitFor() }
     }
 
-    /** On macOS, links arrive as Apple Events, through AWT; set before the window, so none is missed. */
     fun listenOnMac() {
         if (!Platform.isMac()) return
         runCatching {

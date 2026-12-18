@@ -371,7 +371,6 @@ private fun Modifier.placed(
     }
 
 /**
- * [DockMotion.MINIMIZE], the way iOS 26's tab bar minimizes: nothing swaps.
  * The dock pill itself contracts toward its left end until it's a circle,
  * the open tab gliding to its middle while the others slip under the closing
  * edge, so the dock becomes the open tab's button. The now-playing card drops
@@ -740,7 +739,6 @@ private fun DockPill(
     // swallows the one click a finished drag would otherwise leave behind.
     var dragTarget by remember { mutableStateOf<Int?>(null) }
     var suppressTap by remember { mutableStateOf(false) }
-    // The finger itself, for the iOS feel: [fingerDown] grows the lens a
     // little while it's held, and [dragCentre] is where it sits in slot
     // space, so the lens can track it directly instead of chasing slots.
     var fingerDown by remember { mutableStateOf(false) }
@@ -889,7 +887,6 @@ private fun DockPill(
             },
     ) {
         val (left, right) = rememberStretchingLens(dragTarget ?: resting, slot, if (expressive) DockLens.JELLY else c.lens, dragCentre)
-        // Held, the lens swells a little, the way iOS's does; let go and it
         // springs back to its natural size.
         val lensScale by animateFloatAsState(
             if (fingerDown) 1.10f else 1f,
@@ -1321,7 +1318,6 @@ internal fun dockInk(): DockInk {
         rimTop = Color.Transparent, rimBottom = Color.Transparent,
         film = scheme.surfaceContainerHigh, shade = null,
     )
-    // The two Liquid Glass styles: the web player's (Liquid Glass) and Apple's frosted one (Frosted).
     val web = ui.glassStyle == GlassStyle.WEB
     val liquid =
         LocalBackdrop.current != null && liquidGlassOn() && (web || ui.glassStyle == GlassStyle.LIQUID)
@@ -1359,7 +1355,6 @@ internal fun dockInk(): DockInk {
         on = Color.White, off = Color.White.copy(alpha = 0.92f), search = Color.White,
         lensTop = Color.Black.copy(alpha = 0.36f), lensBottom = Color.Black.copy(alpha = 0.28f),
         rimTop = Color.White.copy(alpha = 0.24f), rimBottom = Color.White.copy(alpha = 0.04f),
-        // The web player's glass is barely blurred, so what's behind stays sharp under the names:
         // it takes a dark smoke, under which white reads.
         film = if (web) com.pladio.ui.components.POSTER_SMOKE.copy(alpha = 0.42f) else Color.Black.copy(alpha = if (dark) 0.14f else 0.28f),
         shade = androidx.compose.ui.graphics.Shadow(

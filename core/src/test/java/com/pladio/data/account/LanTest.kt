@@ -9,7 +9,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Which addresses count as the home network, which of a TV's own it shows first, and trying them all. */
 class LanTest {
     private fun l(host: String, name: String, display: String = name) = Lan.Local(host, name, display)
 

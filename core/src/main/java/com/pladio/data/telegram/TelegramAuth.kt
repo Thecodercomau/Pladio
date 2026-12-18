@@ -2,7 +2,6 @@ package com.pladio.data.telegram
 
 /** Where connecting Telegram is, as the sign-in page shows it. */
 sealed interface TelegramState {
-    /** This app has no Telegram client (the TV and watch apps), or this phone can't load it. */
     data object Unavailable : TelegramState
     /** No API ID and hash yet: the first step. */
     data object NeedsKeys : TelegramState

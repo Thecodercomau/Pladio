@@ -129,7 +129,6 @@ class ConnectSessionTest {
         val former: List<ConnectGroup> = emptyList(),
         /** How far this device's clock is off the real time (and so the others'). */
         val skew: Long = 0,
-        /** What it does with remote-control input; null for a device that takes none (not a TV). */
         val remote: ((String, String) -> Boolean)? = null,
     ) {
         val view = MutableStateFlow(ConnectView(id, name))

@@ -440,7 +440,6 @@ object Connect {
     // ---- Remote control through Connect ------------------------------------------------------
 
     /**
-     * On a TV, where remote-control keys and text sent through Connect go (its own remote's
      * input). Called on the main thread. Null elsewhere, and those are then refused.
      */
     @Volatile var remoteInput: ((com.pladio.data.remote.RemoteMessage) -> Unit)? = null
@@ -462,7 +461,6 @@ object Connect {
     private var lastHeld = 0L
 
     /**
-     * A remote-control key for the TV [deviceId], through Connect: from anywhere, a moment slower
      * than the remote on the same Wi-Fi. A held key's repeats go a few times a second at most,
      * which relays take without dropping any.
      */
@@ -473,7 +471,6 @@ object Connect {
         session?.remoteTo(deviceId, ConnectSession.REMOTE_KEY, key.name + if (repeat) ":r" else "")
     }
 
-    /** Text typed on this phone for the TV [deviceId]'s search box, through Connect. */
     fun sendRemoteText(deviceId: String, text: String) {
         val t = text.take(ConnectSession.REMOTE_TEXT_MAX).ifEmpty { return }
         session?.remoteTo(deviceId, ConnectSession.REMOTE_TEXT, t)

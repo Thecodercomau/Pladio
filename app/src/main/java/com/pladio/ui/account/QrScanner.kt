@@ -55,7 +55,6 @@ import com.pladio.ui.components.SheetButton
 import java.util.concurrent.Executors
 
 /**
- * Scans a QR code with the camera inside the app: the TV's sign-in code, or
  * any Pladio link. [onCode] gets the code's text once, the first time one
  * is read. Asks for the camera when it opens; without it, says so.
  */

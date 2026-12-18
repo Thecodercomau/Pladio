@@ -23,7 +23,6 @@ import dev.chrisbanes.haze.HazeTint
 import dev.chrisbanes.haze.hazeEffect
 
 /*
- * The web player's colours for the window's chrome, from its stylesheets
  * (web/app/src/styles/tokens.css and pladio.css), worked out from this
  * theme's own ink so they follow light and dark as the web's do.
  */

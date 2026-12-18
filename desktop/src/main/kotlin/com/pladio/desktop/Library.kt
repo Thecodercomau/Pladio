@@ -96,7 +96,6 @@ object Library {
                 exec("DELETE FROM liked WHERE id = ?", song.videoId)
             }
         }
-        // Signed in, the like reaches YouTube Music too, as on the phone and the web player, and
         // shows in the account's Liked songs at once.
         AccountLibrary.sendLike(song, liked)
     }

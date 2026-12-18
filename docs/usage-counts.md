@@ -17,7 +17,7 @@ per-day active numbers — stays behind the owner login on the usage dashboard. 
 measured anonymous reports, not fraud-proof head counts, and there is no "active right
 now": the finest granularity is a calendar day.
 
-The website separately reports unique browsers requesting APKs and GitHub's raw APK
+GitHub separately reports raw APK
 download events. Neither means unique people or completed installs. Historical Abacus
 counters cannot be converted into unique installations. The free-tier
 [Worker and D1 backend](../usage-api/README.md) needs deployment; until its URL is configured,

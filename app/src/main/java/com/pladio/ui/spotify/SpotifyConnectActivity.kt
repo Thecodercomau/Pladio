@@ -195,7 +195,6 @@ class SpotifyConnectActivity : ComponentActivity() {
     }
 
     companion object {
-        /** Spotify's sign-in, coming back to the web player, which is where the cookie is set. */
         const val LOGIN = "https://accounts.spotify.com/login?continue=https%3A%2F%2Fopen.spotify.com%2F"
     }
 }

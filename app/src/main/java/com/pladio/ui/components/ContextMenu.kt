@@ -98,7 +98,6 @@ fun Modifier.menuAnchor(anchor: MenuAnchor, view: View): Modifier = onGloballyPo
 class MenuEntry(val label: String, val icon: ImageVector, val group: Int = 1, val onClick: () -> Unit)
 
 /**
- * A long-press menu as BitChord and iOS have it: everything behind blurs, the
  * pressed item lifts out where it was as a card of its own, and the menu opens
  * as a second card right under it (over it when there's no room below). When
  * neither fits, the item slides up just enough for the menu to show whole.

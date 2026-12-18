@@ -96,9 +96,7 @@ import androidx.compose.ui.res.vectorResource
 import com.pladio.ui.theme.AppIcons
 
 /**
- * The phone as the TV's remote. A TV among your devices takes the buttons and typing through
  * Connect from anywhere; on the same Wi-Fi the phone also reaches it directly, and then it's a
- * trackpad that moves a cursor on the TV's screen too. [deviceId] is the Connect device to open on.
  */
 @Composable
 fun TvRemoteScreen(
@@ -117,7 +115,6 @@ fun TvRemoteScreen(
 
     LaunchedEffect(Unit) { vm.look() }
     DisposableEffect(Unit) { onDispose { vm.stopLooking(); vm.send(RemoteMessage.Cursor(false)); vm.disconnect() } }
-    // With a TV already paired, try reaching it directly too: the same one as chosen, by name.
     LaunchedEffect(paired.size) {
         if (triedAuto || paired.isEmpty() || state !is RemoteClient.State.Idle) return@LaunchedEffect
         triedAuto = true
@@ -162,7 +159,6 @@ private fun sendThroughConnect(deviceId: String, m: RemoteMessage) {
     }
 }
 
-/** What the TV plays, from what it tells your devices. */
 private fun nowOf(d: Device): RemoteMessage.Now? {
     val s = d.state ?: return null
     val track = s.track ?: return null
@@ -176,7 +172,6 @@ internal fun lengthMs(text: String?): Long {
     return parts.fold(0L) { acc, p -> acc * 60 + p } * 1000
 }
 
-// ---- Choosing a TV ----
 
 @Composable
 private fun TvPicker(vm: TvRemoteViewModel, tvs: List<Device>, contentPadding: PaddingValues, onBack: () -> Unit, onConnectTv: (String) -> Unit) {
@@ -194,12 +189,10 @@ private fun TvPicker(vm: TvRemoteViewModel, tvs: List<Device>, contentPadding: P
     if (scanning) QrScannerDialog(onDismiss = { scanning = false }) { text ->
         scanning = false
         when (com.pladio.data.remote.ScannedCode.of(text)) {
-            // The TV's sign-in code, scanned here: it goes to signing the TV in, which asks to approve.
             com.pladio.data.remote.ScannedCode.SIGN_IN, com.pladio.data.remote.ScannedCode.WEB_SIGN_IN -> {
                 com.pladio.ui.account.PairingLinks.receive(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(text.trim())))
                 Pills.info("That was the TV's sign-in code, so it's signing the TV in. To use this phone as a remote, scan the code under the TV's Settings, Pair a phone.", context)
             }
-            // The TV's own code adds it to your devices as well; an older remote-only code still pairs.
             else -> if (com.pladio.data.connect.WatchCode.parse(text)?.kind == com.pladio.data.connect.WatchCode.TV) {
                 com.pladio.ui.account.PairingLinks.watch.value = com.pladio.data.connect.WatchCode.parse(text)
             } else if (!vm.pair(text)) Pills.error("That isn't a code from Pladio on a TV. On the TV, open Settings, then Pair a phone, and scan the code it shows.", context)
@@ -233,7 +226,6 @@ private fun TvPicker(vm: TvRemoteViewModel, tvs: List<Device>, contentPadding: P
         if (pairing is TvRemoteViewModel.Pairing.Working) item { Notice("Pairing with the TV…", working = true) }
         if (state is RemoteClient.State.Connecting) item { Notice(com.pladio.i18n.Tr.f("Connecting to {0}…", (state as RemoteClient.State.Connecting).tv), working = true) }
 
-        // One row a TV: one of your devices, paired directly on this Wi-Fi, or both.
         val rows = tvs.map { d -> d.name to (d.id to paired.firstOrNull { it.name == d.name }) } +
             paired.filter { p -> tvs.none { it.name == p.name } }.map { p -> p.name to (null to p) }
         if (rows.isEmpty()) {
@@ -327,13 +319,11 @@ internal fun RemotePad(
     onLeave: () -> Unit,
     /** False through Connect: no trackpad, only the buttons and typing. */
     directHere: Boolean = true,
-    /** The keyboard for the TV's focused text field; a TV that never says has none open. */
     keyboard: RemoteKeyboard? = null,
 ) {
     val ui by AppSettings.ui.collectAsState()
     val haptics = rememberHaptics()
     var chosenTrackpad by rememberSaveable { mutableStateOf(ui.remoteStartOnTrackpad) }
-    // The trackpad needs the TV directly, on the same Wi-Fi; through Connect it's the buttons.
     val trackpad = chosenTrackpad && directHere
     var typing by remember { mutableStateOf(false) }
     val field by (keyboard?.state ?: remember { kotlinx.coroutines.flow.MutableStateFlow(RemoteKeyboard.State()) }).collectAsState()
@@ -344,7 +334,6 @@ internal fun RemotePad(
 
     // The cursor is there for the trackpad, and out of the way for the buttons.
     LaunchedEffect(trackpad) { send(RemoteMessage.Cursor(trackpad)); if (directHere) AppSettings.updateUi { it.copy(remoteStartOnTrackpad = trackpad) } }
-    // On the pad, for the volume keys; back there once the TV's keyboard closes.
     LaunchedEffect(field.open) { if (!field.open) runCatching { focus.requestFocus() } }
 
     if (typing) TypeToTv(onSend = { text -> send(RemoteMessage.Text(text)); typing = false }, onDismiss = { typing = false })
@@ -353,7 +342,6 @@ internal fun RemotePad(
 
     Column(
         Modifier.fillMaxSize().padding(contentPadding).focusRequester(focus).focusable()
-            // The phone's own volume buttons turn the TV's volume while the remote is open.
             .onPreviewKeyEvent { e ->
                 if (!volumeKeys || e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                 when (e.key) {
@@ -371,7 +359,6 @@ internal fun RemotePad(
             },
         )
         NowStrip(now)
-        // The TV's search field has the focus: its text, here, with the keyboard up.
         if (keyboard != null && field.open) LiveTyping(field, onType = keyboard::type, onSubmit = keyboard::submit, onDismiss = keyboard::dismiss)
         if (directHere) ModeSwitch(trackpad, onChange = { chosenTrackpad = it; haptics.tick() })
         else Text(
@@ -390,7 +377,6 @@ internal fun RemotePad(
                 })
             } else ButtonPad(send, haptics = { haptics.tick() })
         }
-        // Into the TV's focused field when it has one; else the older way, a search typed whole.
         BottomBar(send, playing = now?.playing == true, onKeyboard = { if (keyboard?.open() != true) typing = true }, tick = { haptics.tick() })
     }
 }
@@ -412,7 +398,6 @@ private fun NowStrip(now: RemoteMessage.Now?) {
             Text(now?.title ?: "Nothing playing", style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(now?.artist.orEmpty(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (now != null && now.durationMs > 0) {
-                // Moves on between the TV's updates, so it doesn't jerk once a second.
                 val position = now.positionMs + if (now.playing) (tick - received).coerceAtLeast(0) else 0
                 LinearProgressIndicator(
                     progress = { (position.toFloat() / now.durationMs).coerceIn(0f, 1f) },
@@ -613,13 +598,10 @@ internal fun TypeToTv(onSend: (String) -> Unit, onDismiss: () -> Unit) {
 }
 
 /**
- * Typing into the TV's focused field as it's typed, at the top of the remote: opens with what
- * the field holds and the phone's keyboard up, ready; Enter (or Search) runs it on the TV.
  */
 @Composable
 internal fun LiveTyping(state: RemoteKeyboard.State, onType: (String) -> Unit, onSubmit: () -> Unit, onDismiss: () -> Unit) {
     var value by remember { mutableStateOf(androidx.compose.ui.text.input.TextFieldValue(state.text, androidx.compose.ui.text.TextRange(state.text.length))) }
-    // Typed on the TV meanwhile: shown here, the cursor at its end.
     if (state.text != value.text) value = androidx.compose.ui.text.input.TextFieldValue(state.text, androidx.compose.ui.text.TextRange(state.text.length))
     val focus = remember { FocusRequester() }
     val ime = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current

@@ -11,9 +11,7 @@ import java.net.Socket
 
 /**
  * The home network as Android sees it: which of this device's networks are Wi-Fi or Ethernet
- * (rather than mobile data, a VPN or Wi-Fi Direct), to pick the address a TV shows in its code,
  * to hold a phone's socket to its Wi-Fi when mobile data or a VPN would otherwise carry it, and
- * to say plainly why a TV couldn't be reached.
  */
 object LanNetworks {
     private class Home(val network: Network, val interfaceName: String, val addresses: List<Pair<InetAddress, Int>>, val wifi: Boolean)
@@ -35,7 +33,6 @@ object LanNetworks {
     /**
      * This device's home-network addresses, best first: those on its Wi-Fi and Ethernet
      * networks (the one it uses for the internet first), then any other the system lists;
-     * never Wi-Fi Direct (which a TV keeps up for screen mirroring), a hotspot, a VPN or
      * mobile data ahead of them.
      */
     fun ownAddresses(context: Context): List<String> {
@@ -46,7 +43,6 @@ object LanNetworks {
         return Lan.order(fromSystem + Lan.locals(), preferred)
     }
 
-    /** What this phone's networks are like, for saying why a TV at [hosts] couldn't be reached. */
     data class Status(
         /** On Wi-Fi or Ethernet at all. */
         val onLan: Boolean,

@@ -25,7 +25,6 @@ import org.junit.Test
 
 class PlayMailTest {
     private val secret = ByteArray(32) { 1 }
-    /** A box the web player sealed (web/app/src/connect/playsVectors.json): each side opens the other's. */
     private val vectors = Json.parseToJsonElement(javaClass.getResource("/connect/playsVectors.json")!!.readText()).jsonObject
 
     private fun record(id: String, at: Long, ms: Long = 200_000, device: String? = null, fromAccount: Boolean = false) =

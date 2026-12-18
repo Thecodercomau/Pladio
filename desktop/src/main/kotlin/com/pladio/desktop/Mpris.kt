@@ -38,7 +38,6 @@ interface MprisPlayer : DBusInterface {
 }
 
 /**
- * MPRIS on Linux: the player on the session bus as org.mpris.MediaPlayer2.pladio, which the
  * desktop's panel and media keys (GNOME, KDE and the rest) and playerctl all find and control.
  * Its properties are read live from the player; changes are announced with PropertiesChanged,
  * and seeks with Seeked.

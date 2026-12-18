@@ -1222,7 +1222,6 @@ fun PlayerLayout(
                     .fillMaxSize()
                     .graphicsLayer {
                         // Dragging down turns the player into a card over the app,
-                        // the way iOS sheets do: it shrinks from the top edge and
                         // its corners round, so the screen behind shows around it.
                         // With the sheet morph, the card is moved by the sheet itself, toward the mini player.
                         if (com.pladio.ui.components.PlayerMorph.sheetMorph) return@graphicsLayer

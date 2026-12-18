@@ -5,7 +5,6 @@ import java.util.TimeZone
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** The counter names the app builds, which the website's dashboard rebuilds the same way. */
 class UsageTest {
     private fun utc(y: Int, m: Int, d: Int, h: Int = 12) =
         Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply { clear(); set(y, m - 1, d, h, 0) }.timeInMillis

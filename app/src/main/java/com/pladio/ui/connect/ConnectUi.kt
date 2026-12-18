@@ -84,7 +84,6 @@ fun AccountSyncAsk() {
     )
 }
 
-/** A device's icon by its form: "web", "desktop", "watch", "tv" or "phone" (and the phone's for any other). */
 @Composable
 internal fun formIcon(form: String): ImageVector =
     ImageVector.vectorResource(when (form) { "web", "desktop" -> AppIcons.Laptop; "watch" -> AppIcons.Watch; "tv" -> AppIcons.Tv; else -> AppIcons.Smartphone })

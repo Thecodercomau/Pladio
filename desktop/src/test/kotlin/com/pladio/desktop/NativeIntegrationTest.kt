@@ -18,9 +18,8 @@ class NativeIntegrationTest {
         // A playlist id is shown to the page as its browse id.
         assertEquals(DeepLinks.Target.Playlist("VLPLrAXtmErZgOeiKm4sgNOknGvNjby9efdf"), DeepLinks.parse("pladio://playlist/PLrAXtmErZgOeiKm4sgNOknGvNjby9efdf"))
         assertEquals(DeepLinks.Target.Playlist("VLOLAK5uy_abc"), DeepLinks.parse("pladio://playlist/VLOLAK5uy_abc"))
-        // A room, as the phone's invites write it, and the website's invite link.
         assertTrue(DeepLinks.parse("pladio://together/K7QX-M2PA-9DTE") is DeepLinks.Target.Room)
-        assertTrue(DeepLinks.parse("https://Thecodercomau.github.io/Pladio/together#code=K7QXM2PA9DTE") is DeepLinks.Target.Room)
+        assertTrue(DeepLinks.parse("https://pladio.vercel.app/together#code=K7QXM2PA9DTE") is DeepLinks.Target.Room)
         // Everything else: other schemes, malformed ids, paths that try for more.
         for (bad in listOf(
             "pladio://song/short", "pladio://song/dQw4w9WgXcQ/extra", "pladio://album/UCabc", "pladio://artist/MPREb_x",

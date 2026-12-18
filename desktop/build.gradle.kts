@@ -78,13 +78,11 @@ val sharedFromCore = listOf(
     "com/pladio/data/config/RemoteConfig.kt",
     // Banners and featured playlists from the dashboard that the listener closed.
     "com/pladio/data/config/HomeDismissals.kt",
-    // The YouTube Music account, signed in from the phone over the home Wi-Fi as the TV is.
     "com/pladio/data/account/AccountStore.kt",
     "com/pladio/data/SecretSealer.kt",
     "com/pladio/data/account/SessionPairing.kt",
     // Which of this computer's addresses the code shows, and reaching a phone on the home network.
     "com/pladio/data/account/Lan.kt",
-    // Listen together: the room protocol as the phone and the web player speak it.
     "com/pladio/data/together/Nostr.kt",
     "com/pladio/data/together/Messages.kt",
     "com/pladio/data/together/RoomSession.kt",
@@ -164,8 +162,6 @@ val generateBuildConfig = tasks.register("generateBuildConfig") {
 /*
  * otaudio, the desktop's sound output (native/otaudio.c on miniaudio), and otmedia, the
  * system's media controls (native/otmedia_win.c, otmedia_mac.m), built with this system's C
- * compiler: cc on Linux and macOS, MinGW's gcc on Windows. They go in the resources under
- * JNA's name for the system (linux-x86-64/libotaudio.so and so on), where
  * JNA finds it at run time. Without a compiler the app still builds and plays through Java
  * Sound; on CI a missing compiler fails the build, so no release ships without it.
  */
@@ -202,7 +198,6 @@ val nativeAudio = tasks.register("nativeAudio") {
                 else -> listOf("-ldl", "-lpthread", "-lm")
             },
         )
-        // The system's media controls: SMTC on Windows, Now Playing on macOS. Linux's MPRIS is D-Bus, from Kotlin.
         if (win) builds += listOf(compiler) + shared + listOf("-O2", mediaWin.absolutePath, "-o", lib("otmedia"), "-lruntimeobject", "-lole32")
         if (mac) builds += listOf(compiler) + shared + listOf("-O2", "-fobjc-arc", "-fvisibility=hidden", mediaMac.absolutePath, "-o", lib("otmedia"),
             "-framework", "Foundation", "-framework", "AppKit", "-framework", "MediaPlayer")
@@ -330,7 +325,6 @@ dependencies {
     implementation("com.google.zxing:core:3.5.4")
     // Windows' own frame and materials under the title bar the app draws: user32 and dwmapi, from Kotlin.
     implementation("net.java.dev.jna:jna:5.17.0")
-    // Linux's media controls: MPRIS on the session bus (Mpris.kt), over the JDK's own Unix sockets.
     implementation("com.github.hypfvieh:dbus-java-core:5.2.2")
     implementation("com.github.hypfvieh:dbus-java-transport-native-unixsocket:5.2.2")
     // Windows data protection (DPAPI) for the vault key.

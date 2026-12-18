@@ -30,12 +30,10 @@ import org.json.JSONObject
  *
  * A phone has no Discord app socket to talk to, as the desktop does, and
  * Discord offers no API for another app to set someone's status. So, as on
- * the web player, the account's own token (read from Discord's sign-in page
  * in Settings, never typed) opens a gateway session that carries the card.
  * The token is kept encrypted with a key from the phone's keystore, and is
  * sent nowhere but discord.com. Signing out forgets it.
  *
- * The gateway client follows the web player's (web/extension/lib/discord.ts):
  * reconnect with a doubling back-off, a heartbeat watchdog, and the last card
  * replayed onto each new session. Paused or loading, the card stays and
  * waits frozen, without a clock; it comes down when nothing is loaded,

@@ -51,7 +51,6 @@ import com.pladio.data.model.Song
 import kotlinx.coroutines.launch
 
 /**
- * "Add to playlist" for [song], in the web player's menu: a new playlist, then each of yours,
  * those it's already in marked and out of reach, then (signed in) the account's own playlists on
  * YouTube Music. It opens [at] a point inside the element it belongs to (where a right click
  * was), or under that element's right edge.

@@ -107,7 +107,6 @@ internal object DesktopConnect {
         mainScope.launch {
             if (_enabled.value && _group.value != null) startSessionOnMain()
             if (savedName == null) {
-                // Resolve hostname off the startup path (InetAddress.getLocalHost() can block on macOS).
                 val host = withContext(Dispatchers.IO) {
                     runCatching { InetAddress.getLocalHost().hostName }.getOrNull()?.takeIf { it.isNotBlank() }
                 }

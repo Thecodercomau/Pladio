@@ -5,9 +5,9 @@ Reviewed 25 October 2026 against Pladio main `5806de0` and
 
 Applied to `claude/wizardly-sagan-8ge2ek` at `ffc77f8`, preserving its newer Spotify, artwork, VPS authentication and owner-pause changes.
 
-## Qobuz TV response
+## Qobuz add-on response
 
-The public Qobuz TV add-on at `https://bppcaf.bot-keep.xyz/manifest.json`
+The public Qobuz add-on at `https://bppcaf.bot-keep.xyz/manifest.json`
 returns a stream response containing `url`, `manifest: "none"`,
 `encrypted: false`, and `quality: "LOSSLESS"`. It does not supply a codec.
 Pladio previously rejected this response before inspecting the media.
@@ -43,7 +43,4 @@ never reached Pladio's upgrade engine. Regression coverage exercises the exact
 response shape, misleading codec labels, invalid media, duration mismatch,
 streaming-only policy, and the existing delayed-better-candidate path.
 
-The web player already probes direct stream bytes before classifying FLAC and
-does not have this Android codec gate. Browser playback still depends on CDN
-CORS and codec support. No first-party verification or public-source access
-policy is changed.
+No first-party verification or public-source access policy is changed.

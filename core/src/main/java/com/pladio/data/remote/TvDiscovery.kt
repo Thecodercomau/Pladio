@@ -8,7 +8,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** A TV running Pladio on the same network, as it announced itself. [tvId] ties it to a pairing. */
 data class FoundTv(val tvId: String?, val name: String, val host: String, val port: Int)
 
 /** The phone's end of mDNS: the TVs that answer. Started when the remote's picker opens, stopped when it closes. */
@@ -56,7 +55,6 @@ class TvDiscovery(context: Context) {
         nsd.resolveService(info, object : NsdManager.ResolveListener {
             override fun onResolveFailed(serviceInfo: NsdServiceInfo, errorCode: Int) { done() }
             override fun onServiceResolved(serviceInfo: NsdServiceInfo) {
-                // Android 14 and later can resolve a TV to several addresses, IPv6 link-local
                 // among them and sometimes first; an IPv4 one is preferred, one on the home network required.
                 @Suppress("DEPRECATION")
                 val addresses = if (android.os.Build.VERSION.SDK_INT >= 34) serviceInfo.hostAddresses else listOfNotNull(serviceInfo.host)
@@ -75,7 +73,6 @@ class TvDiscovery(context: Context) {
     @Synchronized private fun done() { resolving = false; next() }
 }
 
-/** The TV's end of mDNS: announces it, so a paired phone finds it without typing an address. */
 class TvAdvertiser(context: Context) {
     private val nsd = context.applicationContext.getSystemService(Context.NSD_SERVICE) as NsdManager
     private var listener: NsdManager.RegistrationListener? = null

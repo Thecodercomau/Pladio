@@ -36,7 +36,6 @@ import javax.swing.JFrame
  * under it, as Music and other Mac apps do, with the system's own close,
  * minimise and zoom buttons over the sidebar. On Windows the app draws its
  * own (see [WindowsFrame]): the same three coloured buttons at the head of
- * the sidebar. Linux keeps its window manager's title bar.
  */
 object DesktopWindow {
     val isMac = System.getProperty("os.name").orEmpty().lowercase().startsWith("mac")

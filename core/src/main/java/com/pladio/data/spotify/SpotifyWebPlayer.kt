@@ -38,13 +38,10 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 
 /**
- * Spotify's web player API, read with the listener's own Spotify sign-in
  * (the `sp_dc` cookie the in-app sign-in leaves behind): each song's Canvas,
  * the short looping clip Spotify shows behind it, and the library's
- * playlists (see [SpotifyLibrary]). A port of the browser extension's
  * lib/spotify.ts.
  *
- * The web player's token comes from its `/api/token`, signed with the TOTP
  * secret in the player's own script; the query hashes come from the same
  * script. Both are read live, with the last known values as the fallback.
  * Signed out, Spotify still answers searches but every canvas is empty, so
@@ -64,7 +61,6 @@ object SpotifyWebPlayer {
     private const val NO_CANVAS_TTL_MS = 6 * 60 * 60_000L
     private const val RETRY_MS = 60_000L
 
-    /** The queries used, with the last hashes known to work (the web player's script on 2026-10-24). */
     internal val KNOWN_HASHES = mapOf(
         "canvas" to "575138ab27cd5c1b3e54da54d0a7cc8d85485402de26340c2145f0f6bb5e7a9f",
         "searchTracks" to "b02683192a98dde7966b5e6655a79eeb62713eab703eda9902c932818dd52751",
@@ -150,7 +146,6 @@ object SpotifyWebPlayer {
     @Volatile var account: () -> String? = { null }
 
     /**
-     * The same recording on Spotify, found with the web player's own search
      * (see [pick]); null when there's no confident match.
      */
     suspend fun findTrack(title: String, artist: String, album: String?, durationMs: Long, cookie: String, onRateWait: (Long) -> Unit = {}): Hit? {
@@ -183,7 +178,6 @@ object SpotifyWebPlayer {
             ?.substringAfterLast(':')
             ?.takeIf { Regex("[A-Za-z0-9]{22}").matches(it) }
 
-    /** A GET on Spotify's own API host, with the web player's tokens. */
     private suspend fun get(url: String, cookie: String, retried: Boolean = false): JsonObject {
         val bearer = accessToken(cookie)
         val clientToken = clientToken(bearer, webPlayer())
@@ -310,7 +304,6 @@ object SpotifyWebPlayer {
             .header("Authorization", "Bearer ${bearer.token}")
             .header("Accept", "application/json")
             .header("App-Platform", "WebPlayer")
-            // Without the web player's origin (and a client token) Spotify answers 403 "Client/request not allowed".
             .header("Origin", WEB_PLAYER)
             .header("Referer", "$WEB_PLAYER/")
             .header("User-Agent", USER_AGENT)
@@ -327,7 +320,6 @@ object SpotifyWebPlayer {
         }
         val root = text?.let { runCatching { json.parseToJsonElement(it) as? JsonObject }.getOrNull() }
         val errors = (root?.get("errors") as? JsonArray).orEmpty().mapNotNull { (it as? JsonObject)?.text("message") }
-        // A rebuilt web player retires the old hashes: read them again once.
         if (errors.any { it.contains("PersistedQueryNotFound", ignoreCase = true) } && !retried) {
             lock.withLock { webPlayer = null; readWebPlayer(force = true) }
             return query(operation, cookie, variables, true, onRateWait)
@@ -361,7 +353,6 @@ object SpotifyWebPlayer {
                 .build()
             val (status, text) = send(request)
             val body = text?.let { runCatching { json.parseToJsonElement(it) as? JsonObject }.getOrNull() }
-            // The web player reads this flag to learn its secret has been retired.
             if (body?.get("totpVerExpired") != null && !force) continue
             if (status == 401) throw SignedOut("Your Spotify sign-in has expired")
             if ((body?.get("isAnonymous") as? JsonPrimitive)?.booleanOrNull == true) throw SignedOut("Not signed in to Spotify")
@@ -376,7 +367,6 @@ object SpotifyWebPlayer {
         throw IOException("Spotify wouldn't give a token")
     }
 
-    /** The client token the web player sends along; best effort, a query without it is still tried. */
     private suspend fun clientToken(bearer: Access, player: WebPlayer): String? {
         client?.takeIf { System.currentTimeMillis() < it.expiresAt - 30_000 }?.let { return it.token }
         val clientId = bearer.clientId ?: return null
@@ -418,7 +408,6 @@ object SpotifyWebPlayer {
         return UUID.randomUUID().toString().replace("-", "").also { id -> runCatching { file?.writeText(id) } }
     }
 
-    // ---- The web player's own values --------------------------------------------------
 
     private suspend fun webPlayer(): WebPlayer = lock.withLock { readWebPlayer(force = false) }
 

@@ -975,7 +975,6 @@ fun Modifier.menuClickable(onClick: () -> Unit, onLongClick: (() -> Unit)?): Mod
         }
     }
     return this
-        // The app's own: a ripple on a phone, the focus ring on a TV.
         .indication(shown, androidx.compose.foundation.LocalIndication.current)
         .combinedClickable(
             interactionSource = pressed,

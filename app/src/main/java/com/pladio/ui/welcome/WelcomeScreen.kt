@@ -189,7 +189,6 @@ fun WelcomeScreen(
     val askNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     // The suggestions start from the charts where the listener is, so approximate location is
     // asked for as the artists come up; whatever the answer, the artists load after it (from the
-    // network's country when it's declined). A device without location (a TV) isn't asked.
     var locationAnswered by rememberSaveable {
         mutableStateOf(
             com.pladio.data.radio.ApproxLocation.granted(context) ||

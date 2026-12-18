@@ -145,7 +145,6 @@ private fun CommunityCard(
         Column(Modifier.weight(1f).padding(horizontal = 16.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Text(line, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
-            // Where nothing opens links (a TV without a browser), the address to visit from another device.
             if (unopenable) {
                 Text(
                     com.pladio.i18n.Tr.f("Nothing here can open it. Visit {0} on another device.", CommunityLinks.shown(url())),

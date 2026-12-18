@@ -26,11 +26,9 @@ sealed interface LinkTarget {
     data class SpotifyImport(val text: String) : LinkTarget
     /** An invite to a Listen together room. */
     data class Together(val code: String) : LinkTarget
-    /** An AerTune add link from its website (pladio://add-source?url=...): the install sheet's offer. */
     data class AddSource(val url: String) : LinkTarget
     /** A link adding this phone to the person's devices (see Connect). */
     data class Connect(val secret: String) : LinkTarget
-    /** A TV's code for pairing this phone as its remote (pladio://remote/…). */
     data class TvRemote(val code: String) : LinkTarget
     /** From the widget or Quick Settings tile: start listening for a song nearby. */
     data object Recognize : LinkTarget

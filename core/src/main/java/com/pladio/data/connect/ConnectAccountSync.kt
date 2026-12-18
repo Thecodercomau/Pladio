@@ -8,7 +8,6 @@ import com.pladio.data.model.ShelfItem
 /**
  * Keeps the group's secret in the person's YouTube account, so every device
  * signed in to it joins by itself: in the description of a private, empty
- * playlist named [TITLE]. The web player does the same (accountSync.ts).
  */
 object ConnectAccountSync {
     const val TITLE = "Pladio Connect"

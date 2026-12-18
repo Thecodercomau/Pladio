@@ -333,7 +333,6 @@ data class Account(
  * A brand channel is a separate YouTube identity attached to the same login,
  * and YouTube Music treats it as a separate listener — its own library, likes,
  * history and recommendations. Nothing in the cookie says which one is meant,
- * so a client that never asks gets whichever one the web player happens to
  * default to, which is why a listener whose music lives on a brand channel
  * signs in and is shown a stranger's account.
  *

@@ -149,7 +149,6 @@ class WatchPairingTest {
         val key = WatchPairingKey.generate()
         val tvCode = key.code.onTv("pladio://remote/#xyz")
         val tv = async { WatchPairing.receive(key, "Living room TV", {}, hub.transport(), 5_000) { true } }
-        // The phone scanned the TV's link: parsed back, it seals for the same key.
         val name = WatchPairing.send(WatchCode.parse(tvCode.link)!!, WatchOffer(group.encoded, null, "Pixel 9"), hub.transport(), 5_000)
         assertEquals("Living room TV", name)
         assertEquals(group.encoded, tv.await()?.group)

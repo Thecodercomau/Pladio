@@ -34,7 +34,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** The "Sign in the web player" sheet: done once the web player confirms, and a swipe down is Cancel for good. */
 @RunWith(RobolectricTestRunner::class)
 @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi", application = android.app.Application::class)
@@ -44,7 +43,6 @@ class WebSignInTest {
     // Invented, and not a real token.
     private val account = DiscordRpc.Account("not.a.real.token-0123456789abcdef", "100000000000000001", "Wren Calloway", "wrencalloway", null)
 
-    /** A fresh code from the web player, as its page shows it: a new one-use key each time. */
     private fun freshCode(): Intent {
         val key = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair().public as ECPublicKey
         fun fixed(v: BigInteger) = v.toByteArray().let { if (it.size > 32) it.copyOfRange(it.size - 32, it.size) else ByteArray(32 - it.size) + it }

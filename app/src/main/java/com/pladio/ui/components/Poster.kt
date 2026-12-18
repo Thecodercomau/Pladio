@@ -64,7 +64,6 @@ internal fun PosterCaps(
 
 /**
  * The Poster layout's glass, as Settings › Glass style asks. Liquid Glass (the default) is the
- * web player's ([webLiquidGlass]): the page behind bent at the rim and only lightly blurred,
  * under a clear film (a light one on a light theme). Frosted is the app's own [glass], as the
  * Classic layout has it.
  */
@@ -107,5 +106,4 @@ internal fun PosterRound(icon: ImageVector, label: String, enabled: Boolean = tr
 
 internal val POSTER_ROUND = 52.dp
 
-/** A dark smoke, under the web player's barely blurred dock glass so white names read on it. */
 internal val POSTER_SMOKE = Color(0xFF2A2D32)

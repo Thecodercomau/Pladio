@@ -125,7 +125,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="Thecodercomau.github.io" android:pathPrefix="/Pladio/pair/" />
+                <data android:scheme="https" android:host="pladio.vercel.app" android:pathPrefix="/pair/" />
             </intent-filter>
             <!-- A watch's pairing code: pladio://watch/#<one-use key>. -->
             <intent-filter>
@@ -163,7 +163,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="Thecodercomau.github.io" android:pathPrefix="/Pladio/together/" />
+                <data android:scheme="https" android:host="pladio.vercel.app" android:pathPrefix="/together/" />
             </intent-filter>
             <!-- "Play … on Pladio" from the Assistant. -->
             <intent-filter>

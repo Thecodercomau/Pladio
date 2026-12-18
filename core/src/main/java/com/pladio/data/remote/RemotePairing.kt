@@ -30,14 +30,12 @@ class MemoryStorage(private var text: String? = null) : RemoteStorage {
 
 private val store = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 
-/** A phone this TV has been paired with: [id] says which, [key] (base64) is what its messages are sealed with. */
 @Serializable
 data class PairedPhone(val id: String, val name: String, val key: String, val addedAt: Long)
 
 @Serializable
 private data class TvDocument(val tvId: String, val phones: List<PairedPhone> = emptyList())
 
-/** On the TV: this TV's own id, and the phones allowed to control it. */
 class PairedPhones(private val storage: RemoteStorage) {
     private var doc: TvDocument = storage.read()
         ?.let { runCatching { store.decodeFromString(TvDocument.serializer(), it) }.getOrNull() }
@@ -45,7 +43,6 @@ class PairedPhones(private val storage: RemoteStorage) {
     private val _phones = MutableStateFlow(doc.phones)
     val phones: StateFlow<List<PairedPhone>> = _phones.asStateFlow()
 
-    /** Stays the same for this TV for good, so a phone knows it again on any network. */
     val tvId: String get() = doc.tvId
 
     @Synchronized fun find(id: String): PairedPhone? = doc.phones.firstOrNull { it.id == id }
@@ -71,7 +68,6 @@ class PairedPhones(private val storage: RemoteStorage) {
     private companion object { const val MAX_NAME = 40 }
 }
 
-/** A TV a phone has been paired with. [host] and [port] are where it was last seen, for networks that block discovery. */
 @Serializable
 data class PairedTv(val tvId: String, val name: String, val id: String, val key: String, val host: String? = null, val port: Int? = null)
 
@@ -83,7 +79,6 @@ class PairedTvs(private val storage: RemoteStorage) {
     private val _tvs = MutableStateFlow(items)
     val tvs: StateFlow<List<PairedTv>> = _tvs.asStateFlow()
 
-    /** Added, or replaced when this TV was paired before. */
     @Synchronized fun add(tv: PairedTv) = update(items.filterNot { it.tvId == tv.tvId } + tv)
     @Synchronized fun remove(tvId: String) = update(items.filterNot { it.tvId == tvId })
     @Synchronized fun remember(tvId: String, host: String, port: Int) =
@@ -97,13 +92,9 @@ class PairedTvs(private val storage: RemoteStorage) {
 }
 
 /**
- * What a TV shows as a QR code to pair a phone: where it is, who it is, and a one-time token
  * that the phone proves it has seen the screen with. The token opens one pairing and lasts
  * two minutes; after that the phone has a key of its own. Nothing here is a lasting secret.
  *
- * The two minutes are timed on each side by its own steady clock, from when the TV made the
- * code and from when the phone read it; the TV's clock is never compared with the phone's,
- * since a TV's is often minutes out. The TV, which holds the token, is what stops taking it.
  */
 class RemoteInvite internal constructor(
     val host: String,
@@ -112,7 +103,6 @@ class RemoteInvite internal constructor(
     val tvName: String,
     internal val id: ByteArray,
     internal val token: ByteArray,
-    /** The TV's wall clock when it runs out: written for older phones, not read for timing. */
     val expires: Long,
     /** [Lan.steadyMs] on this side when it stops being good. */
     private val deadline: Long,
@@ -183,14 +173,10 @@ class RemoteInvite internal constructor(
 
 /**
  * Which kind of Pladio code a scan read, so either of the phone's scanners can hand it to the
- * right place: a TV shows one code to sign it in and another to pair the phone as a remote.
  */
 enum class ScannedCode {
-    /** A device's sign-in code: pladio://pair/… (or the website's pair page). */
     SIGN_IN,
-    /** The web player's code for this phone's other sign-ins: pladio://pair/web… */
     WEB_SIGN_IN,
-    /** A TV's code for pairing this phone as its remote: pladio://remote/… */
     REMOTE,
     /** Some other Pladio link. */
     OTHER_PLADIO,
@@ -203,7 +189,7 @@ enum class ScannedCode {
             return when {
                 t.startsWith("pladio://pair/web", ignoreCase = true) -> WEB_SIGN_IN
                 t.startsWith("pladio://pair", ignoreCase = true) -> SIGN_IN
-                t.startsWith("https://Thecodercomau.github.io/Pladio/pair/", ignoreCase = true) -> SIGN_IN
+                t.startsWith("https://pladio.vercel.app/pair/", ignoreCase = true) -> SIGN_IN
                 t.startsWith("pladio://remote", ignoreCase = true) -> REMOTE
                 t.startsWith("pladio://", ignoreCase = true) -> OTHER_PLADIO
                 else -> NOT_PLADIO

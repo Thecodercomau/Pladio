@@ -601,7 +601,6 @@ internal object Glyph {
         )
     }
 
-    /** Lucide's tv. */
     val Tv: ImageVector by lazy {
         outline(
             "Tv",

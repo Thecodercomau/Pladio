@@ -592,7 +592,6 @@ private fun AppearanceSection() {
         CardHeading("Glass and motion")
         RowsCard {
             ToggleRow("Blur effects", "Frosted glass on the player, the bars and the search box, blurring what scrolls under them", !ui.reduceBlur, { on -> AppSettings.updateUi { it.copy(reduceBlur = !on) } })
-            // Liquid Glass first, as the web player draws it (the default), then Frosted, the
             // phone's Apple-like lens style, which is the frost alone here as the desktop has no lens for it.
             if (!ui.reduceBlur) MenuRow(
                 "Glass", choices = GlassStyle.entries, selected = ui.glassStyle,
@@ -914,7 +913,6 @@ private fun ConnectRows() {
     }
 }
 
-/** Where else Pladio is, as the web player's About lists it: rows that leave for the code, the community, the phone and TV apps, the web player. */
 @Composable
 private fun AboutSection() {
     val links = androidx.compose.ui.platform.LocalUriHandler.current
@@ -935,9 +933,8 @@ private fun AboutSection() {
             Triple("Pladio for Android", "Download", "${config.github.trimEnd('/')}/releases/latest") to (Glyph.Phone to Color(0xFF2FA84F)),
             Triple("Pladio on TV", null, config.tv) to (Glyph.Tv to Color(0xFF3478F6)),
             Triple("Web player", null, config.web) to (Glyph.Globe to Color(0xFF8E5BD8)),
-            Triple("Build an add-on", null, "https://Thecodercomau.github.io/Pladio/addons/") to (Glyph.Wrench to Color(0xFFE5483A)),
+            Triple("Build an add-on", null, "https://pladio.vercel.app/addons/") to (Glyph.Wrench to Color(0xFFE5483A)),
         ).plus(
-            // The website, social accounts, donation page and privacy policy, each only when the dashboard sets it.
             listOfNotNull(config.website?.let { Triple("Website", null, it) to (Glyph.Globe to Color(0xFF2F7D6D)) }) +
                 config.socials.map { (key, url) -> Triple(SOCIAL_NAMES[key] ?: key, null, url) to (Glyph.ArrowUpRight to Color(0xFF55575E)) } +
                 listOfNotNull(
@@ -960,7 +957,6 @@ private fun AboutSection() {
     }
 }
 
-/** How the Discord card reads, as the web player sets it: rows under Discord's, inset past its square. */
 @Composable
 private fun DiscordCardRows() {
     val card by DiscordPresence.card.collectAsState()

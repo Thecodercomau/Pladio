@@ -8,7 +8,7 @@ accounts retain their signing credentials and queued scrobbles across updates.
 
 The build owner must register **Pladio's own application** at
 https://www.last.fm/api/account/create and configure the repository Actions secrets
-`LASTFM_API_KEY` and `LASTFM_API_SECRET`. The preview and release workflows pass
+`LASTFM_API_KEY` and `LASTFM_API_SECRET`. The release workflows pass
 these into the Android core module. Local builds accept the same environment names.
 Without a configured application, new sign-in is disabled with an explanation;
 there is no pretend connection and users are not asked to register their own API app.
@@ -22,7 +22,7 @@ and build logs, not out of distributed binaries.
 
 Discord titles a presence card with the registered name of the Discord application
 it comes from, so Pladio needs its own application, named Pladio. Earlier
-desktop and extension builds borrowed BitChord's application id, which is why the
+desktop builds borrowed BitChord's application id, which is why the
 card read "Listening to BitChord". That id is gone; no BitChord application
 identity is used now.
 
@@ -33,26 +33,15 @@ To set it up once:
    (`docs/logo.png`).
 2. Copy its **Application ID** (a 17 to 20 digit number; it isn't a secret).
 3. In the repository's **Settings → Secrets and variables → Actions → Variables**,
-   add a variable `DISCORD_APP_ID` with that number (a secret of that name works too). CI, release and the website
-   build read it, so the desktop app and the browser extension carry it.
+   add a variable `DISCORD_APP_ID` with that number (a secret of that name works too). CI and release
+   read it, so the desktop app carries it.
 
 A desktop build without one asks for the id in **Settings → Discord and Last.fm**
-and shows nothing on Discord until it has one. The extension without one still
-posts its card named Pladio, but with the cover as a plain link and no
-application behind its buttons.
+and shows nothing on Discord until it has one.
 
 The Android app has no Discord presence yet. BitChord's Android presence uses a
 Discord user-token gateway, not a registration-free OAuth integration; Pladio
 would need a tested transport of its own before offering it there.
-
-## Browser extension updates
-
-The popup can check the published extension version and open its download and the
-browser's extension manager. Signed browser-managed installations can request the
-browser's update service. A development ZIP installed with **Load unpacked** cannot
-replace its own files or silently reinstall itself. It still needs the downloaded
-folder replaced and Reload selected in the extension manager. Store publication is
-required for the usual automatic consumer update experience.
 
 ## Spotify saves
 
@@ -69,4 +58,4 @@ unconfirmed successful responses are not automatically replayed, because the pre
 write might already have reached Spotify. Refresh before manually retrying those cases.
 
 Spotify still controls account permissions, availability and rate limits. Automated
-response tests cannot establish that a particular account's web session permits writes.
+response tests cannot establish that a particular account's session permits writes.

@@ -12,11 +12,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * The phone's end: pairs with a TV once, then connects to it whenever the remote is open.
  * Everything here blocks or runs on threads of its own; call [pair] off the main thread.
  */
 class RemoteClient(
-    /** Makes the sockets to the TV: on a phone, ones held to its Wi-Fi rather than mobile data or a VPN. */
     private val sockets: Lan.Sockets = Lan.Sockets.PLAIN,
     private val phoneName: () -> String,
 ) : AutoCloseable {
@@ -30,17 +28,13 @@ class RemoteClient(
     private val _state = MutableStateFlow<State>(State.Idle)
     val state: StateFlow<State> = _state.asStateFlow()
     private val _now = MutableStateFlow<RemoteMessage.Now?>(null)
-    /** What the TV is playing, as it last said. */
     val now: StateFlow<RemoteMessage.Now?> = _now.asStateFlow()
     private val _field = MutableStateFlow<RemoteMessage.Field?>(null)
-    /** The TV's text field with the focus, as it last said; null while not connected, or from a TV that never says. */
     val field: StateFlow<RemoteMessage.Field?> = _field.asStateFlow()
 
     @Volatile private var session: Session? = null
 
     /**
-     * Connects to [tv], trying each of [where] (host and port) until one answers. [onReached] is
-     * told which did, so the phone can remember it for networks that hide the TV from discovery.
      */
     fun connect(tv: PairedTv, where: List<Pair<String, Int>>, onReached: (String, Int) -> Unit = { _, _ -> }) {
         disconnect()
@@ -52,7 +46,6 @@ class RemoteClient(
         Thread({ s.run(tv, where, onReached) }, "remote-client").apply { isDaemon = true }.start()
     }
 
-    /** Sends [message] to the TV; dropped when there is no connection. */
     fun send(message: RemoteMessage) { session?.queue?.offer(message) }
 
     fun disconnect() {
@@ -97,7 +90,6 @@ class RemoteClient(
                         when (val m = o.channel.receive()) {
                             is RemoteMessage.Now -> _now.value = m
                             is RemoteMessage.Field -> if (!stopped) _field.value = m
-                            // Anything else, and what a newer TV says that this phone doesn't know (null), is skipped.
                             else -> Unit
                         }
                     }
@@ -112,7 +104,6 @@ class RemoteClient(
         private fun write(channel: SecureChannel) {
             try {
                 while (!stopped) {
-                    // A ping when nothing else has gone for a while, so the TV knows this phone is still there.
                     val m = queue.poll(PING_MS, TimeUnit.MILLISECONDS) ?: RemoteMessage.Ping(System.currentTimeMillis())
                     channel.send(m)
                 }
@@ -122,11 +113,9 @@ class RemoteClient(
         }
     }
 
-    /** The TV answered but won't talk: [refused] when it hung up on this phone's id, else its key didn't match. */
     private class AuthFailure(val refused: Boolean) : Exception()
     private class Opened(val socket: Socket, val channel: SecureChannel, val tv: String)
 
-    /** Connects, and checks the TV holds the key by opening its first frame. */
     private fun open(host: String, port: Int, mode: Int, id: ByteArray, key: ByteArray): Opened {
         require(HomeNetwork.accepts(host) && port in 1024..65535) { "not on the home network" }
         var last: Exception? = null
@@ -147,12 +136,10 @@ class RemoteClient(
         throw last ?: IOException("no address")
     }
 
-    /** Says who this phone is on a connected [socket], and checks the TV holds the key by opening its first frame. */
     private fun handshake(socket: Socket, mode: Int, id: ByteArray, key: ByteArray): Opened {
         socket.tcpNoDelay = true
         socket.soTimeout = HANDSHAKE_MS
         socket.getOutputStream().apply { write(RemoteHandshake.header(mode, id)); flush() }
-        // A TV that doesn't know this id hangs up without a word.
         val nonce = ByteArray(RemoteHandshake.NONCE_BYTES).also {
             try { java.io.DataInputStream(socket.getInputStream()).readFully(it) } catch (e: java.io.EOFException) { throw AuthFailure(refused = true) }
         }
@@ -162,9 +149,6 @@ class RemoteClient(
     }
 
     /**
-     * Pairs with the TV that showed [invite]: proves this phone saw its screen, and receives a
-     * key of its own. Returns the TV to keep. Tries the code's address and [also] (where this
-     * phone has seen that same TV announce itself) at once. Throws [PairFailed] when the TV
      * can't be reached, the code has run out or someone else used it first.
      */
     fun pair(invite: RemoteInvite, also: List<Pair<String, Int>> = emptyList()): PairedTv {

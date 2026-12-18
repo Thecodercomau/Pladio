@@ -43,7 +43,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * Accounts and integrations, as the web player's: YouTube Music first, as an integration row
  * with who's signed in under it (photo, name, email, Sign out), the other saved accounts to
  * switch to, and signing in with the phone; then [integrations] (Discord, Last.fm) in a card
  * of their own. Signed in, Home, search and the mixes are the account's own.
@@ -112,7 +111,6 @@ private fun Photo(url: String?) {
 }
 
 /**
- * A QR code the phone scans, as the TV signs in: the phone hands this computer its YouTube
  * Music session straight over the home Wi-Fi, encrypted. Nothing goes through a server.
  */
 @Composable

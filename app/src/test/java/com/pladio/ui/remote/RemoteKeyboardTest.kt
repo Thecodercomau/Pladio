@@ -6,7 +6,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The remote's keyboard following the TV's search field: opens on focus, types live, Enter searches, closes on blur. */
 class RemoteKeyboardTest {
     private val sent = ArrayList<RemoteMessage>()
     private val keyboard = RemoteKeyboard { sent += it }
@@ -42,7 +41,6 @@ class RemoteKeyboardTest {
     @Test fun closedByHandItStaysClosedUntilTheFieldIsFocusedAgain() {
         keyboard.onField(RemoteMessage.Field(true, "a"))
         keyboard.dismiss()
-        // Typed on the TV meanwhile: remembered, but it doesn't pop back up.
         keyboard.onField(RemoteMessage.Field(true, "ab"))
         assertFalse(keyboard.state.value.open)
         assertEquals("ab", keyboard.state.value.text)
@@ -57,7 +55,6 @@ class RemoteKeyboardTest {
     }
 
     @Test fun theKeyboardButtonDoesNothingHereWithoutAFocusedField() {
-        // An older TV never says: the button falls back to typing a whole search.
         assertFalse(keyboard.open())
         assertFalse(keyboard.state.value.open)
     }

@@ -37,7 +37,6 @@ object Lan {
      * IPv4 that a home network hands out: 10/8, 172.16/12 and 192.168/16, the carrier-grade
      * 100.64/10 some routers and mesh systems use, and link-local 169.254/16 (two devices with
      * no router between them), but not 169.254.169.254, which is a cloud server's metadata
-     * address and never a TV. Written plainly (no leading zeros), as an address, never a name.
      */
     fun ipv4(host: String): Boolean {
         val ip = octets(host) ?: return false
@@ -123,7 +122,6 @@ object Lan {
     data class Local(val host: String, val name: String, val display: String = name)
 
     // Interfaces that are not the home network: containers and virtual machines, VPNs and
-    // tunnels, Wi-Fi Direct and hotspots (a TV's screen mirroring keeps a p2p one up, often
     // 192.168.49.1), USB and Bluetooth tethering, and the mobile network.
     private val ASIDE_NAME = Regex(
         "^(docker|veth|br-|virbr|vboxnet|vmnet|vnic|vEthernet|tun|tap|utun|ppp|wg|tailscale|zt|ipsec|p2p|ap\\d|softap|swlan|" +
@@ -134,7 +132,6 @@ object Lan {
         "virtual|vmware|virtualbox|hyper-v|vethernet|tap-|tunnel|wireguard|tailscale|zerotier|vpn|loopback|bluetooth|docker|wi-fi direct|p2p|hamachi|npcap|teredo",
         RegexOption.IGNORE_CASE,
     )
-    // Wi-Fi and Ethernet, as Android, Linux, macOS and Windows (through Java) name them.
     private val HOME_NAME = Regex("^(wlan|wl|eth|en|em|mlan|wifi|ra\\d)", RegexOption.IGNORE_CASE)
 
     /** Whether [l]'s interface is something other than the home network (a VPN, a container, Wi-Fi Direct…). */

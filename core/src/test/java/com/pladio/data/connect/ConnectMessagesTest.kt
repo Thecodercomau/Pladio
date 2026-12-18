@@ -31,7 +31,6 @@ class ConnectMessagesTest {
         for (m in all) assertEquals(m, ConnectMsg.decode(ConnectMsg.encode(m)))
     }
 
-    /** The web player writes these by hand; this pins the format both sides use. */
     @Test fun theWireFormatIsPinned() {
         assertEquals(
             Command("a", 1, 2, to = "b", id = "c", action = "seek", pos = 5000),

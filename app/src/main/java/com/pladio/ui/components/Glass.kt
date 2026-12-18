@@ -136,7 +136,6 @@ private const val FROST_SATURATION = 2.0f
  * Glass for floating controls, as Settings › Glass style asks, in three grades:
  *
  * - Liquid Glass (Android 13+): the content behind bent at the edges by a lens, with a lit
- *   rim. The Liquid Glass style is the web player's ([webLiquidGlass]): clear, lightly blurred
  *   and brightened. Frosted (once called Liquid) is Apple's material, softly frosted and
  *   lifted by vibrancy.
  * - Frosted (Android 12, or Android 13+ where nothing is recorded to bend): a recorded copy
@@ -183,7 +182,6 @@ fun Modifier.glass(
         }
     }
     if (backdrop != null && liquidOn && ui.glassStyle == GlassStyle.WEB) {
-        // The web player's Liquid Glass, as the Poster layout's buttons have it, under the
         // caller's own film or the clear one; and the light under a finger, as Frosted has.
         val film = if (tint.alpha < 1f) tint else webFilm(dark)
         return body.webLens(backdrop, shape, film, dark, lite) { touchLight(touch, press, dark) }
@@ -389,7 +387,6 @@ private fun DrawScope.touchLight(touch: LiquidTouch, press: Float, dark: Boolean
 private fun lensDepth(wanted: Float, shortSide: Float): Float = minOf(wanted, shortSide * 0.42f).coerceAtLeast(0f)
 
 /**
- * The web player's Liquid Glass (web/app/src/lib/liquidGlass.ts and the
  * `.glass-pill[data-liquid]` rules): what's behind is bent strongly at the rim by a lens about
  * 22 dp deep, blurred only lightly (5 dp, so the bent colours stay sharp enough to read as
  * glass rather than frost), its colours lifted (saturation 1.8, a touch brighter), under a thin
@@ -412,7 +409,6 @@ fun Modifier.webLiquidGlass(shape: Shape, film: Color): Modifier {
     return this.webLens(backdrop, shape, film, dark, lite)
 }
 
-/** The web player's clear film: barely there on a dark theme, a light one on a light theme. */
 internal fun webFilm(dark: Boolean): Color = if (dark) Color.White.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.3f)
 
 /** What [webLiquidGlass] draws, over [backdrop]; [overlay] is drawn on its face, over the film. */

@@ -12,7 +12,6 @@ import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonArray
 
 /**
- * The signed-in listener's Spotify library through the web player's own
  * queries (the extension's playlists() and tracks()): the playlists in it,
  * with Liked Songs first, and each one's songs.
  */

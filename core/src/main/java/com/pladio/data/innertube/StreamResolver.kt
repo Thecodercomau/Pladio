@@ -995,7 +995,6 @@ object StreamResolver {
      * refusals it cannot.
      *
      * Which is why extraction sits behind both. When every client is refusing
-     * — the observed state, with the VR clients bot-checked and iOS minting
      * URLs that 403 — [resolve] still gets audio, because it falls through to
      * NewPipe and re-derives the URL itself. A download reaching the same wall
      * has to do the same thing or it fails while the track it is refusing to
@@ -1133,7 +1132,6 @@ object StreamResolver {
                         // makes an age-restricted track actually play.
                         //
                         // The refusal here is "Sign in to confirm your age" (or,
-                        // from the iOS and Android clients, "This video may be
                         // inappropriate for some users"), and it is a statement
                         // about the *request*, not the track: the same client
                         // asked again carrying the listener's session is
@@ -2246,7 +2244,6 @@ object StreamResolver {
         if (responseCode !in REFUSAL_CODES) return
         // Only googlevideo's URLs say anything about a [PlayerClient]. Anything
         // else — a module's stream URL, a downloaded file — carries no `c`
-        // parameter, and [PlayerClient.forStreamUrl] answers IOS for a URL it
         // can't read rather than nothing. So without this, a Tidal URL
         // answering 404 stands down the client that mints most of YouTube's,
         // and the next YouTube track pays for a failure on a different server.

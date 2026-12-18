@@ -22,7 +22,6 @@ import okhttp3.Request
  * Each song gets an unguessable path for as long as it's cast; behind it is
  * a file on the phone (a download or a song from the phone's library) or a
  * stream the phone fetches and passes through, with the headers the stream
- * needs, which a TV couldn't send itself. Ranges are honoured so the
  * device can seek.
  */
 object CastServer {

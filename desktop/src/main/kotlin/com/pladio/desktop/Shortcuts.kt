@@ -52,7 +52,6 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * The keyboard, as the web player takes it. The window hears a key only when nothing
  * focused used it first, so typing in the search box never plays or skips.
  */
 internal object Shortcuts {
@@ -144,7 +143,6 @@ internal object Shortcuts {
 }
 
 /**
- * The shortcuts, listed as the web player's "?" panel lists them (ShortcutsHelp.tsx): a 420px
  * card with 14px corners on the page's colour, its title in 22px bold with a round close button,
  * then each shortcut on a row of its own, hairlines between, its keys as small grey caps. It
  * fades and grows in from 0.97, as the web's does; Escape or a click outside closes it.

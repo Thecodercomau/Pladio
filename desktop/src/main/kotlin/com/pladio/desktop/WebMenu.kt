@@ -85,7 +85,6 @@ internal sealed interface MenuAnchor {
 }
 
 /**
- * The web player's menu (components/Menu.tsx): a frosted panel 185 to 300 wide with 5px of
  * padding and 10px corners, a hairline ring and a soft shadow. It grows in from the corner
  * nearest where it was asked for, 0.97 to full size and from clear, in 160ms on the emphasized
  * curve. Opened at the pointer it sits below it, or above it when the pointer is low in the

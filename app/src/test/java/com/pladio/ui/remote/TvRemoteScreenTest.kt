@@ -151,7 +151,6 @@ class TvRemoteScreenTest {
         }
         compose.waitForIdle()
         compose.onNode(hasSetTextAction()).assertDoesNotExist()
-        // The TV's search field gets the focus, with "pink" in it.
         compose.runOnIdle { keyboard.onField(RemoteMessage.Field(true, "pink", "Search songs, albums, artists")) }
         compose.waitForIdle()
         compose.onNode(hasSetTextAction()).assertExists().assertTextContains("pink")
@@ -164,7 +163,6 @@ class TvRemoteScreenTest {
         compose.waitForIdle()
         assertEquals(RemoteMessage.Edit("pink floyd", submit = true), sent.filterIsInstance<RemoteMessage.Edit>().last())
         compose.onNode(hasSetTextAction()).assertDoesNotExist()
-        // Focused again, then the TV leaves Search: it opens, then closes by itself.
         compose.runOnIdle { keyboard.onField(RemoteMessage.Field(false)); keyboard.onField(RemoteMessage.Field(true, "")) }
         compose.waitForIdle()
         compose.onNode(hasSetTextAction()).assertExists()

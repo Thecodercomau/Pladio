@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # UI regressions must still run when unrelated service/website checks fail.
+  # UI regression tests.
   android-ui:
     runs-on: ubuntu-latest
     timeout-minutes: 45

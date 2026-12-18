@@ -47,7 +47,6 @@ internal object UpdateFiles {
                 "Pladio-$tag-macos-$arch.dmg" to Kind.MAC_DMG
             }
             os.startsWith("linux") -> when {
-                // Releases carry Linux builds for x86_64 only.
                 machine.arch != "amd64" && machine.arch != "x86_64" -> null
                 machine.appImage != null -> "Pladio-$tag-linux-x86_64.AppImage" to Kind.APPIMAGE
                 machine.hasDpkg -> "Pladio-$tag-linux-amd64.deb" to Kind.DEB

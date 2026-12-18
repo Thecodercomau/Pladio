@@ -2,6 +2,6 @@
 • Community sources managed through the private dashboard
 • Steady quality labels (High Quality on JioSaavn, Good Quality on YouTube) and mini-player glass
 • Faster switch to verified FLAC, recovering from busy or expired source links
-• Fresh Home recommendations, community links and Web & TV guide
-• YouTube Music sign-in on TV using your phone
-• Browser player preview with companion extension
+• Fresh Home recommendations and community links
+• YouTube Music sign-in using your phone
+• Improved playback reliability

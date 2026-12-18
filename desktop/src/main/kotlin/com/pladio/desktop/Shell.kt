@@ -155,7 +155,6 @@ internal fun VolumeSpeaker(modifier: Modifier = Modifier, size: Dp = 32.dp, shap
 }
 
 /**
- * The volume level as the web player draws it: a 4dp track filled to the
  * level, with a white knob. Click or drag along it; the wheel and, once it
  * has the keyboard, the arrow keys move it too.
  */
@@ -203,7 +202,6 @@ internal fun VolumeLevel(modifier: Modifier = Modifier) {
 
 /**
  * A bare icon that a soft fill comes up behind under the pointer, giving a
- * little when pressed, as the web player's buttons do. [lit] marks a switch
  * that's on: the full ink with a dot under it, or with [litColour] given, that
  * colour on a fill of its own (the web's ot-toggle).
  */

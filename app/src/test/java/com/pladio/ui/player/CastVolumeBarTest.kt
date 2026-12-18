@@ -40,7 +40,6 @@ class CastVolumeBarTest {
         compose.runOnIdle { assertEquals(0.65f, receiver.status.value.volume!!, 0.001f) }
         compose.onNodeWithContentDescription("Volume up").performClick()
         compose.runOnIdle { assertEquals(0.7f, receiver.status.value.volume!!, 0.001f) }
-        // Changing volume with the TV remote must update a slider already used here.
         compose.runOnIdle { receiver.status.value = receiver.status.value.copy(volume = 0.25f) }
         bar.assertRangeInfoEquals(ProgressBarRangeInfo(0.25f, 0f..1f))
         compose.runOnIdle { assertEquals(phoneVolume, audio.getStreamVolume(AudioManager.STREAM_MUSIC)) }

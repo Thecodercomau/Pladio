@@ -27,9 +27,8 @@ data class AppConfig(
     val banners: List<RemoteBanner> = emptyList(), val playlists: List<RemotePlaylist> = emptyList(),
     val sources: List<RemoteSource>? = null,
     val github: String = "https://github.com/Thecodercomau/Pladio", val discord: String = "https://discord.gg/aqGA9ekG2H",
-    val web: String = "https://Thecodercomau.github.io/Pladio/player/", val tv: String = "https://Thecodercomau.github.io/Pladio/",
+    val web: String = "https://pladio.vercel.app/player/", val tv: String = "https://pladio.vercel.app/",
     val timeoutMs: Long = 8000, val retries: Int = 2, val communityPrompts: Boolean = true,
-    /** The optional links the dashboard set (website, privacy, donate and social accounts), by key; unset ones are absent. */
     val extra: Map<String, String> = emptyMap(),
 ) {
     val website: String? get() = extra["website"]

@@ -1,5 +1,4 @@
 /*
- * otmedia on macOS: Now Playing in Control Centre and on the menu bar, and the keyboard's
  * media keys, through MPNowPlayingInfoCenter and MPRemoteCommandCenter.
  *
  * The same small C API as otmedia_win.c, called from MediaControls.kt through JNA. Commands

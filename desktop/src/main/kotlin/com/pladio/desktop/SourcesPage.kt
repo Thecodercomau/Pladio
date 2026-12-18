@@ -49,7 +49,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * Audio sources, as the phone's Add-ons page and the web player's Audio
  * sources: JioSaavn, the add-ons Pladio publishes and your own, and
  * verifying this computer for Pladio's own source. Laid out in the web's
  * grouped rows: the two switches, then the add-ons in their order, then

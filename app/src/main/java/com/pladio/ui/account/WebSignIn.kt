@@ -13,12 +13,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Seals [PairingExtras] for a web player's code and says which it took (WebShare.send). */
 internal typealias WebSender = suspend (WebShareOffer, PairingExtras) -> Set<String>
 
 /**
- * The "Sign in the web player" sheet for one scanned [offer], apart from how it's drawn:
- * what it says while it sends, once the web player confirms, and when it can't. Cancel and
  * a swipe down are the same [cancel]: the sending stops and the code is put away for good.
  */
 internal class WebSignIn(
@@ -29,7 +26,6 @@ internal class WebSignIn(
     sealed interface Step {
         data object Asking : Step
         data object Sending : Step
-        /** The web player confirmed it took [took]. */
         data class Done(val took: Set<String>) : Step
         /** [retry]: Sign it in may be tapped again with the same code. */
         data class Failed(val message: String, val retry: Boolean) : Step

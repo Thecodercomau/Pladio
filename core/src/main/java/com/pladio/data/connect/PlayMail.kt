@@ -41,7 +41,6 @@ data class PlaysBox(val device: String, val day: String, val part: Int, val play
  * so relays see only ciphertext under tags that say nothing.
  *
  * Each device writes only its own plays, one box per day and [PER_BOX] plays, and never
- * passes on another device's. Played on the web player too (web/app/src/connect/playMail.ts),
  * with the same keys.
  */
 class PlayMail(secret: ByteArray) {

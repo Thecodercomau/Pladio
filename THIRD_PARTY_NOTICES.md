@@ -135,26 +135,18 @@ SQLCipher's licence, as TDLib carries it (`sqlite/sqlite/LICENSE`):
 > (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 > SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-## BitChord browser player and audio compatibility fixes
-
-The `web/` preview adapts the existing React/WXT browser player from
-[kushagrasinghx/BitChord](https://github.com/kushagrasinghx/BitChord), commit
-`edc1e6f36febf71a118e649411d2fc21b70ead45`, licensed GPL-3.0. Its research notes
-are preserved in `web/docs/`; Pladio branding, addon integration, host/path
-restrictions and build configuration were added here. The original license
-applies to the derived files; Pladio is also GPL-3.0.
+## BitChord audio compatibility fixes
 
 `LosslessAudioPolicy` adapts BitChord's Samsung FLAC decoder exclusion and
 STREAMINFO measurement approach from `AudioOutputPolicy.kt` and
-`PlaybackService.kt` at the same commit. It excludes affected Samsung vendor
-FLAC decoders and reads actual FLAC metadata rather than treating float PCM
-as proof of a hi-res master. `TrackMatcher` (in `core/.../data/lossless`)
+`PlaybackService.kt` ([kushagrasinghx/BitChord](https://github.com/kushagrasinghx/BitChord),
+commit `edc1e6f36febf71a118e649411d2fc21b70ead45`, GPL-3.0). It excludes affected
+Samsung vendor FLAC decoders and reads actual FLAC metadata rather than treating
+float PCM as proof of a hi-res master. `TrackMatcher` (in `core/.../data/lossless`)
 is BitChord's `TrackMatcher.kt` from commit
 `acf219a7e4a7f52f026d4336d5c7ac5cf7bfafcc`, with catalogue rows as its own
 `Candidate` type and only the helpers Pladio uses kept: it decides which
-add-on search rows are the song being played, and what to search for. No
-proprietary SF Pro font files are bundled in
-the browser preview; it uses DM Sans and system fallbacks.
+add-on search rows are the song being played, and what to search for.
 
 ## Material Symbols icons
 
@@ -202,9 +194,9 @@ The desktop app bundles these libraries, each under its own licence:
 
 | Library | Use | Licence |
 |---|---|---|
-| [JNA](https://github.com/java-native-access/jna) and JNA Platform | window frame, Windows data protection, macOS Keychain and libsecret calls | Apache 2.0 or LGPL 2.1 |
+| [JNA](https://github.com/java-native-access/jna) and JNA Platform | window frame and Windows data protection | Apache 2.0 or LGPL 2.1 |
 | [miniaudio](https://github.com/mackron/miniaudio) 0.11.26, in `third_party/miniaudio` | the sound output (`desktop/native/otaudio.c`) | Public domain (Unlicense) or MIT No Attribution |
-| [dbus-java](https://github.com/hypfvieh/dbus-java) | MPRIS on Linux | MIT |
+| [dbus-java](https://github.com/hypfvieh/dbus-java) | D-Bus media controls | MIT |
 | [SLF4J](https://www.slf4j.org/) API and simple logger | library logging into `desktop.log` | MIT |
 | [FFmpeg](https://ffmpeg.org/) through [JavaCPP Presets](https://github.com/bytedeco/javacpp-presets) | decoding | FFmpeg: LGPL 3 or later as built (`--enable-version3`, without the GPL parts). JavaCPP and JavaCV: Apache 2.0 or GPL 2 with the Classpath exception |
 | [jFLAC](https://github.com/nguillaumin/jflac) | FLAC decoding for bit-perfect playback | LGPL 2.1 |

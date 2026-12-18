@@ -18,7 +18,6 @@ import kotlinx.coroutines.flow.asStateFlow
  *
  * Each file holding one is sealed with AES-256-GCM under a key that the
  * system's protected storage keeps ([KeyBackend]: Windows data protection, the
- * macOS Keychain, or the Secret Service on Linux). A file still in plain text
  * from an older version is read once and sealed in its place.
  *
  * Where no keyring answers, nothing is written in plain text until the listener

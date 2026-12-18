@@ -104,7 +104,7 @@ Everything Pladio does, in detail. The short version is in the [README](../READM
   measurements and their parametric correction runs ahead of your own EQ,
   so you start from a neutral sound.
 - **Sleep timer.** Stop after 15 to 90 minutes, or at the end of the song.
-- **Cast to a TV or speaker.** The Play on button in the player finds
+- **Cast to a Chromecast or speaker.** The Play on button in the player finds
   Chromecasts (and TVs and speakers with Chromecast built in) and DLNA
   renderers (most smart TVs, many network speakers, Kodi, VLC) on the same
   Wi-Fi. No Google libraries are involved: Pladio speaks the Cast
@@ -171,18 +171,8 @@ Everything Pladio does, in detail. The short version is in the [README](../READM
   Pladio"), and tap a song to play its list from there. Sideloaded
   builds show up in Android Auto once "Unknown sources" is turned on in
   Android Auto's developer settings.
-- **Android TV.** A separate TV app (`tv/`) with Home, Explore, Library
-  and Search, album and artist pages, and a Now Playing screen with synced
-  lyrics, the queue and the format of what's playing. The remote moves a
-  clear focus ring, OK plays, and left and right on the seek bar skip
-  through the song. You sign in by scanning a code with your phone.
-- **Wear OS.** A separate watch app (`wear/`) that plays on the watch
-  itself, over its Wi-Fi or LTE and Bluetooth headphones, with no phone
-  needed. Search by voice or keyboard, play your liked and recent songs on
-  the watch, skip, like, see what's up next, and turn the crown for volume.
-  It asks for headphones rather than playing from the watch's speaker.
-- **Desktop (early).** A Windows, macOS and Linux app (`desktop/`, run it
-  with `./gradlew :desktop:run`; CI builds an MSI, DMG and DEB). It has
+- **Windows desktop app.** A Windows app (`desktop/`, run it
+  with `./gradlew :desktop:run`; CI builds an MSI, EXE and a portable zip). It has
   Home (moods and genres, a speed dial and daily mixes made from what you
   play there, quick picks, then YouTube Music's rows page after page, new
   releases and the charts), a Library with your year so far, shortcuts, your
@@ -204,9 +194,7 @@ Everything Pladio does, in detail. The short version is in the [README](../READM
   library (liked songs, playlists and the full play history) is kept in
   SQLite. It uses the phone app's code for YouTube Music, lyrics, Subsonic
   and settings as-is, but finds streams with NewPipe only, so some songs
-  don't play yet. Signing in to YouTube Music isn't there. On Linux, songs
-  from your own server and JioSaavn still play through JavaFX, which needs
-  the system's FFmpeg libraries (libavcodec).
+  don't play yet. Signing in to YouTube Music isn't there.
 - **Opens YouTube links.** music.youtube.com, youtube.com and youtu.be
   links, or links shared to the app, open in Pladio.
 
@@ -235,7 +223,7 @@ Everything Pladio does, in detail. The short version is in the [README](../READM
   the order and how many. Save as playlist keeps a copy as it is now.
 - **Replay:** top songs, artists and albums from this device's history,
   plus plays shared by your linked computer (Your devices › Share plays
-  between my devices). The desktop and web player have a Replay page too.
+  between my devices). The desktop app has a Replay page too.
 - **Wrapped:** your listening as a quiet animated story. Each page is a
   flat field of colour with one large shape drifting slowly on it (a low
   sun, a wave, nested arcs, a grid of dots) under a fine film grain, with
@@ -357,7 +345,7 @@ Everything Pladio does, in detail. The short version is in the [README](../READM
   has its own round button beside the pill. The now-playing card above
   takes its tint from the cover and has the play button inside a progress
   ring. Scroll down and the dock gets out of the way; scroll up and it
-  comes back. Pick how: Minimize (like iOS 26, the default: the dock pill
+  comes back. Pick how: Minimize (like the default: the dock pill
   contracts to the left into a circle holding the open tab, the other tabs
   slipping under its edge, with the song in a slim bar beside it), Capsule
   (the tabs and the song gather into one small capsule in the middle, the
@@ -433,7 +421,7 @@ Everything Pladio does, in detail. The short version is in the [README](../READM
 - **Quick screens.** Home opens on the last copy saved while the fresh one
   loads; pages you've visited and searches you've made come back at once
   and refresh in the background.
-- **iOS-style bounce** at the ends of every list.
+- **Bounce** at the ends of every list.
 - **Smooth tab changes.** The dock's highlight stretches toward the tab
   you pick and settles into it, without overshooting.
 - **Landscape player.** Turn the phone on its side and the cover fills
@@ -489,8 +477,8 @@ Everything Pladio does, in detail. The short version is in the [README](../READM
   styles, pure black, color from artwork, and reduced motion and blur.
 - **36 languages, the whole app.** Settings › Appearance › App language (or the
   phone's own language) changes every screen: buttons, settings, menus,
-  notices, notifications and Android Auto. The TV app follows the TV's
-  language. Translations live in `core/src/main/assets/i18n/`, one file per
+  notices, notifications and Android Auto. Translations live in
+  `core/src/main/assets/i18n/`, one file per
   language keyed by the English text, and `scripts/i18n/extract.py` lists
   what a language still lacks.
 
@@ -501,9 +489,8 @@ remains lossy. Source availability varies, and a FLAC header does not prove
 that the upstream master was never transcoded. See the
 [source review](audio-source-review.md) for current limitations.
 
-Pladio does not decrypt Deezer streams. Animated covers use the token
-Apple Music's web player ships in its own page, and Spotify Canvas uses the
-web player's token for your own Spotify sign-in, as do the Spotify
+Pladio does not decrypt Deezer streams. Animated covers use Apple Music's
+token, and Spotify Canvas uses the token for your own Spotify sign-in, as do the Spotify
 playlists in Library and the personal Spotify suggestions; Spotify's
 terms don't allow that use, so it stays off
 until you connect Spotify yourself.

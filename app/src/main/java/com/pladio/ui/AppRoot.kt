@@ -699,7 +699,6 @@ fun AppRoot(vm: PlayerViewModel) {
         val activity = appContext as? android.app.Activity
         uiScope.launch {
             // Long enough to read as one gesture, on a curve that starts briskly and
-            // glides into place, the way iOS sends an app home.
             leave.animateTo(1f, androidx.compose.animation.core.tween(560, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)))
             if (activity == null || !activity.moveTaskToBack(true)) { leave.snapTo(0f); return@launch }
             // The shrink was the closing; skip the system's own on top of it where it allows.
@@ -714,7 +713,6 @@ fun AppRoot(vm: PlayerViewModel) {
         LocalChromeScroll provides chromeScroll,
         // The window's chrome, for pages that spread out on a large screen.
         LocalAppLayout provides layout,
-        // iOS-style rubber band at the ends of every list.
         LocalOverscrollFactory provides RubberBandOverscrollFactory,
     ) {
         com.pladio.ui.components.ConnectionBanner(

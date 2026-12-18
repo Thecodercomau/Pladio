@@ -31,7 +31,6 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * A Chromecast (or a TV or speaker with Chromecast built in), spoken to
  * directly over the Cast protocol: a TLS socket on port 8009 carrying small
  * framed messages, each a namespace and a JSON payload. It runs Google's
  * Default Media Receiver, which plays any URL it's given; here, the phone's
@@ -233,7 +232,6 @@ class Chromecast(
                 status?.optJSONObject("volume")?.optDouble("level")?.takeIf { it.isFinite() }?.let { level ->
                     _status.value = _status.value.copy(volume = level.toFloat().coerceIn(0f, 1f))
                 }
-                // Someone else took the Chromecast over, or it was stopped on the TV.
                 if (transportId != null && status?.has("applications") == true && runningApp(payload) == null) {
                     _status.value = _status.value.copy(state = RemoteState.GONE, at = SystemClock.elapsedRealtime())
                 }

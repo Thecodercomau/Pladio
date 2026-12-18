@@ -6931,7 +6931,6 @@ typedef enum
     ma_share_mode_exclusive
 } ma_share_mode;
 
-/* iOS/tvOS/watchOS session categories. */
 typedef enum
 {
     ma_ios_session_category_default = 0,        /* AVAudioSessionCategoryPlayAndRecord. */
@@ -6944,7 +6943,6 @@ typedef enum
     ma_ios_session_category_multi_route         /* AVAudioSessionCategoryMultiRoute */
 } ma_ios_session_category;
 
-/* iOS/tvOS/watchOS session category options */
 typedef enum
 {
     ma_ios_session_category_option_mix_with_others                            = 0x01,   /* AVAudioSessionCategoryOptionMixWithOthers */
@@ -35120,7 +35118,6 @@ static ma_result ma_context_get_device_info__coreaudio(ma_context* pContext, ma_
         ((ma_AudioComponentInstanceDispose_proc)pContext->coreaudio.AudioComponentInstanceDispose)(audioUnit);
         audioUnit = NULL;
 
-        /* Only a single format is being reported for iOS. */
         pDeviceInfo->nativeDataFormatCount = 1;
 
         result = ma_format_from_AudioStreamBasicDescription(&bestFormat, &pDeviceInfo->nativeDataFormats[0].format);
@@ -36184,7 +36181,6 @@ static ma_result ma_device_init_internal__coreaudio(ma_context* pContext, ma_dev
 #endif
 
 
-    /* Buffer size. Not allowing this to be configurable on iOS. */
     if (pData->periodSizeInFramesIn == 0) {
         if (pData->periodSizeInMillisecondsIn == 0) {
             if (pData->performanceProfile == ma_performance_profile_low_latency) {

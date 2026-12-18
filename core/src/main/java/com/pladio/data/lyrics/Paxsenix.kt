@@ -17,7 +17,6 @@ import okhttp3.Request
 /**
  * Paxsenix's Apple Music lyrics: the word-by-word TTML Apple shows, with its
  * duets, backing vocals and text direction. The song is found in Apple's own
- * catalogue first, with the token Apple's web player uses (read from its
  * page, as BitChord does), and only a result with the same title, version,
  * an artist and a length within 3 s counts (see [LrcRed.best]). Paxsenix
  * then serves that track's TTML by its Apple id.

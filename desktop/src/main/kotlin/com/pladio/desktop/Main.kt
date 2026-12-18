@@ -44,7 +44,6 @@ fun main(args: Array<String>) {
     // laid out waited two seconds on that on Windows.
     Thread({ runCatching { org.jetbrains.skia.FontMgr.default.let { it.familiesCount; it.matchFamilyStyle(null, org.jetbrains.skia.FontStyle.NORMAL) } } }, "font-warm")
         .apply { isDaemon = true; start() }
-    // pladio:// links: from macOS's Apple Events, this start's own arguments, and set as this app's to open.
     DeepLinks.listenOnMac()
     args.forEach { DeepLinks.open(it) }
     Thread({ DeepLinks.register() }, "links-register").apply { isDaemon = true; start() }
@@ -126,7 +125,6 @@ fun main(args: Array<String>) {
             undecorated = WindowsFrame.drawn,
             transparent = WindowsFrame.transparent,
         ) {
-            // On Linux a tiling compositor (Niri, Sway, Hyprland) sizes the window to its tile, often a
             // half or a third of the screen; a larger minimum left the app overflowing its tile (#140).
             // The layout holds down to 480 wide (the sidebar folds to a rail).
             window.minimumSize = if (System.getProperty("os.name").orEmpty().startsWith("Linux")) java.awt.Dimension(480, 480) else java.awt.Dimension(760, 520)
@@ -174,7 +172,6 @@ private fun selfCheck() {
             check(NativeAudio.available) { "otaudio didn't load" }
             "miniaudio on ${NativeAudio.backend}, ${NativeAudio.devices().size} output(s)"
         },
-        // The system's media controls: otmedia on Windows and macOS, the D-Bus library on Linux.
         "Media controls" to {
             if (com.sun.jna.Platform.isLinux()) {
                 // With a session bus, a real connection: the transport is found by ServiceLoader, which a trimmed runtime can lose.

@@ -43,11 +43,9 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.put
 
 /**
- * The web player's "Sign in with your phone" code: `pladio://pair/web#<payload>`, the
  * payload `w1|expires|publicKey|take`. [publicKey] is a one-use P-256 key the Pladio
  * extension made for this code and keeps to itself, so what the phone seals for it opens
  * only there: not on the web page that shows the code, nor on the relays that carry it.
- * An older phone reads the payload as a TV's, finds it isn't one, and does nothing.
  */
 class WebShareOffer private constructor(val expires: Long, internal val publicKey: ByteArray, val take: Set<String>) {
     /** What the relays index the exchange by; it says nothing about the key. */
@@ -130,7 +128,6 @@ internal object ShareCrypto {
 }
 
 /**
- * Hands the web player's extension the sign-ins the person ticked, over the public Nostr
  * relays Listen together uses, as an ephemeral event the relays pass on and don't keep. The
  * event holds the phone's one-use public key and the sealed sign-ins; the relays and the web
  * page see only that. The extension answers with a sealed list of what it kept: only the
@@ -142,13 +139,11 @@ object WebShare {
     private const val WAIT_MS = 45_000L
     private val json = Json { ignoreUnknownKeys = true }
 
-    /** It went out to at least one relay, but no answer came in time: the web player may have taken it or not. */
     class Unconfirmed : Exception("The web player didn't confirm the sign-in")
 
     /** No relay was reached in time, so nothing left the phone. */
     class Unsent : Exception("No relay carried the sign-in")
 
-    /** Which of [extras] the web player took. Throws [Unconfirmed] or [Unsent] when it didn't answer in time. */
     suspend fun send(offer: WebShareOffer, extras: PairingExtras): Set<String> =
         send(offer, extras) { filter -> RelayPool(Together.RELAYS, filter) }
 
