@@ -13,8 +13,8 @@ import org.json.JSONObject
  */
 object CommunityAddons {
     private const val CONFIG = "https://pladio.vercel.app/usage-config.json"
-    /** The owner's server, and the Cloudflare Worker it took over from. */
-    private val CATALOG_HOSTS = setOf("addon-pladio.rethinknow.in", "pladio-usage.create-a-new-site-with-sites.workers.dev")
+    /** The shared usage/catalog Worker named by usage-config.json. */
+    private val CATALOG_HOSTS = setOf("opentune-usage.create-a-new-site-with-sites.workers.dev")
     private val mutex = Mutex()
     private var lastCheck = 0L
     private const val EVERY_MS = 10 * 60_000L

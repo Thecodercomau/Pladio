@@ -140,7 +140,7 @@ internal object Addons {
     // ---- The published catalog ---------------------------------------------------
 
     private const val CONFIG_URL = "https://pladio.vercel.app/usage-config.json"
-    private val CATALOG_HOSTS = setOf("addon-pladio.rethinknow.in", "pladio-usage.create-a-new-site-with-sites.workers.dev")
+    private val CATALOG_HOSTS = setOf("opentune-usage.create-a-new-site-with-sites.workers.dev")
     private const val REFRESH_MS = 15 * 60_000L
     @Volatile private var lastCheck = 0L
 
