@@ -1,0 +1,50 @@
+[
+  {
+    "tag_name": "v1.2.0",
+    "name": "Pladio v1.2.0",
+    "published_at": "2026-12-18T00:00:00Z",
+    "html_url": "https://github.com/Thecodercomau/Pladio/releases/tag/v1.2.0",
+    "body": "Connect: hand songs between your phone, computer and watch, and control one from another.\nMusic videos in the player, full screen or picture-in-picture.\nUp next and shuffle picked on your device from what you play.\nTelegram music, Amazon Music imports, lyrics translation and lyric videos.\nA Poster layout, a Material look, tablet layouts and eight new widgets.\nA Windows desktop app for Pladio.\nThe app is now called Pladio.",
+    "highlights": [
+      "Connect: hand songs between your phone, computer and watch, and control one from another.",
+      "Music videos in the player, full screen or picture-in-picture.",
+      "Up next and shuffle picked on your device from what you play.",
+      "Telegram music, Amazon Music imports, lyrics translation and lyric videos.",
+      "A Poster layout, a Material look, tablet layouts and eight new widgets.",
+      "A Windows desktop app for Pladio.",
+      "The app is now called Pladio."
+    ],
+    "assets": [
+      {
+        "name": "Pladio-v1.2.0-arm64-v8a.apk",
+        "size": 18718662,
+        "browser_download_url": "https://github.com/Thecodercomau/Pladio/releases/download/v1.2.0/Pladio-v1.2.0-arm64-v8a.apk"
+      },
+      {
+        "name": "Pladio-v1.2.0-armeabi-v7a.apk",
+        "size": 18078306,
+        "browser_download_url": "https://github.com/Thecodercomau/Pladio/releases/download/v1.2.0/Pladio-v1.2.0-armeabi-v7a.apk"
+      },
+      {
+        "name": "Pladio-v1.2.0-x86_64.apk",
+        "size": 18685972,
+        "browser_download_url": "https://github.com/Thecodercomau/Pladio/releases/download/v1.2.0/Pladio-v1.2.0-x86_64.apk"
+      },
+      {
+        "name": "Pladio-v1.2.0-universal.apk",
+        "size": 26207665,
+        "browser_download_url": "https://github.com/Thecodercomau/Pladio/releases/download/v1.2.0/Pladio-v1.2.0-universal.apk"
+      },
+      {
+        "name": "Pladio-v1.2.0-windows-x64.msi",
+        "size": 196448624,
+        "browser_download_url": "https://github.com/Thecodercomau/Pladio/releases/download/v1.2.0/Pladio-v1.2.0-windows-x64.msi"
+      },
+      {
+        "name": "Pladio-v1.2.0-windows-x64-setup.exe",
+        "size": 197044736,
+        "browser_download_url": "https://github.com/Thecodercomau/Pladio/releases/download/v1.2.0/Pladio-v1.2.0-windows-x64-setup.exe"
+      }
+    ]
+  }
+]

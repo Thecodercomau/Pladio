@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Pladio</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Outfit;src:url(../assets/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;color:#f5f5f7;font:18px/1.6 Outfit,system-ui,sans-serif;
+  background:radial-gradient(60% 46% at 80% 6%,rgb(229 57 53/.3),transparent 70%),radial-gradient(55% 44% at 10% 98%,rgb(255 107 99/.24),transparent 70%),#0b0b0c}
+main{max-width:520px;width:100%;padding:38px 30px;border-radius:32px;border:1px solid rgb(255 255 255/.1);background:rgb(19 19 21/.72);box-shadow:inset 0 1px 0 rgb(255 255 255/.14),0 40px 90px -30px rgb(0 0 0/.8)}
+img{border-radius:18px;display:block;margin-bottom:24px}
+h1{font-size:clamp(34px,8vw,46px);line-height:1.06;letter-spacing:-.03em;font-weight:700;margin:0 0 16px}
+p{color:#c7c7cc;margin:0 0 18px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+a.btn{display:inline-flex;align-items:center;min-height:48px;border-radius:99px;padding:11px 22px;font-weight:600;text-decoration:none;background:#e53935;color:#fff;box-shadow:0 12px 34px -12px rgb(229 57 53/.7),inset 0 1px 0 rgb(255 255 255/.38)}
+a.btn.ghost{background:transparent;border:1px solid rgb(255 255 255/.2);box-shadow:none;color:#f5f5f7}
+a:focus-visible{outline:2px solid #ff6b66;outline-offset:4px;border-radius:8px}
+#open{display:none}
+</style>
+</head>
+<body><main><img src="../logo.svg" alt="Pladio" width="58" height="58"><h1 id="title">Pladio</h1><p id="message">Pladio plays music on Android and Windows. The old web player is not part of this release.</p><a id="open" class="btn" href="#">Open in Pladio</a><div class="btn-row"><a id="primary" class="btn" href="../#download">Download Pladio</a><a class="btn ghost" href="../">Home</a></div></main>
+<script>
+'use strict';
+// The web player is not built in this release. Old links still open the right screen in the app:
+// #/invite/<code> opens a Listen Together room, #/settings/devices?join=<secret> adds a device.
+const hash = location.hash || '';
+const params = new URLSearchParams(hash.includes('?') ? hash.slice(hash.indexOf('?') + 1) : '');
+const invite = hash.match(/^#\/invite\/([23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{12})$/);
+const secret = (params.get('join') || params.get('connect') || '').trim();
+let target = '';
+let title = 'Pladio';
+let message = 'Pladio plays music on Android and Windows. The old web player is not part of this release.';
+if (invite) {
+  target = `pladio://together/${invite[1]}`;
+  title = 'Listen together';
+  message = 'Open this invite in Pladio to join the room.';
+} else if (/^[A-Za-z0-9_-]{43}$/.test(secret)) {
+  target = `pladio://connect/#${secret}`;
+  title = 'Link this device';
+  message = 'Open this link in Pladio to add this device to your group.';
+}
+if (target) {
+  const open = document.getElementById('open');
+  open.href = target;
+  open.style.display = 'inline-flex';
+  document.getElementById('primary').href = '../#download';
+}
+document.getElementById('title').textContent = title;
+document.getElementById('message').textContent = message;
+</script>
+</body>
+</html>
