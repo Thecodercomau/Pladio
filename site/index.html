@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pladio — Fast, ad-free YouTube Music client for Android &amp; Windows</title>
-<meta name="description" content="Pladio is a fast, clean, ad-free YouTube Music client for Android and Windows — now in open beta v1.2.0. Download the Android APK or Windows installer.">
-<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="%23e53935"/><stop offset="1" stop-color="%23ff6b63"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(%23g)"/><path d="M16 12.5 27 20 16 27.5Z" fill="white"/></svg>'>
+<meta name="description" content="Pladio is a fast, clean, ad-free YouTube Music client for Android and Windows — now in open beta v1.2.1. Download the Android APK or Windows installer.">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="%23000"/><path d="M16 12.5 27 20 16 27.5Z" fill="white"/></svg>'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -112,8 +112,8 @@
 
   /* ---------- Hero ---------- */
   .hero{padding:clamp(4rem,10vh,7rem) 0 clamp(4.5rem,10vh,7rem);text-align:center}
-  .hero-logo{margin:0 auto 1.75rem;width:72px;height:72px;border-radius:20px;background:var(--gradient);
-    display:grid;place-items:center;box-shadow:0 18px 45px -12px rgba(229,57,53,.55),0 0 0 1px rgba(255,255,255,.08) inset}
+  .hero-logo{margin:0 auto 1.75rem;width:72px;height:72px;border-radius:20px;background:#000;
+    display:grid;place-items:center;box-shadow:0 18px 45px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.16) inset}
   .hero .badge{margin-bottom:1.75rem}
   .hero h1{
     font-family:var(--font-display);
@@ -264,12 +264,7 @@
     <div class="wrap">
       <a class="wordmark" href="/" aria-label="Pladio home">
         <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true">
-          <defs>
-            <linearGradient id="lg-h" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#e53935"/><stop offset="1" stop-color="#ff6b63"/>
-            </linearGradient>
-          </defs>
-          <rect width="40" height="40" rx="11" fill="url(#lg-h)"/>
+          <rect width="40" height="40" rx="11" fill="#000"/>
           <path d="M16 12.5 27 20 16 27.5Z" fill="#fff"/>
         </svg>
         Pladio
@@ -279,9 +274,9 @@
         <a href="#features">Features</a>
       </nav>
       <div class="header-badge">
-        <span class="badge" title="Pladio v1.2.0">
+        <span class="badge" title="Pladio v1.2.1">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span class="badge-text">Pladio V1.2.0</span>
+          <span class="badge-text">Pladio V1.2.1</span>
         </span>
       </div>
     </div>
@@ -293,13 +288,13 @@
       <div class="wrap">
         <div class="hero-logo reveal" aria-hidden="true">
           <svg width="34" height="34" viewBox="0 0 40 40">
-            <path d="M15.5 11.5 28 20 15.5 28.5Z" fill="#fff"/>
+            <path d="M16 12.5 27 20 16 27.5Z" fill="#fff"/>
           </svg>
         </div>
         <span class="badge reveal" style="--d:.05s">
           <span class="pulse-dot" aria-hidden="true"></span>
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          Pladio V1.2.0
+          Pladio V1.2.1
         </span>
         <h1 class="reveal" style="--d:.1s">Your music.<br><span class="grad">Your way.</span></h1>
         <p class="sub reveal" style="--d:.18s">
@@ -325,9 +320,9 @@
               <span class="icon-tile" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg>
               </span>
-              <a class="dl-btn" href="https://github.com/Thecodercomau/Pladio/releases/download/v1.2.0/Pladio-v1.2.0-universal.apk" download>
+              <a class="dl-btn" href="https://github.com/Thecodercomau/Pladio/releases/download/v1.2.1/Pladio-v1.2.1-universal.apk" download>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/></svg>
-              Download v1.2.0
+              Download v1.2.1
             </a>
             </div>
             <h3>Android</h3>
@@ -338,9 +333,9 @@
               <span class="icon-tile" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M0,0H11.377V11.372H0ZM12.623,0H24V11.372H12.623ZM0,12.623H11.377V24H0Zm12.623,0H24V24H12.623"/></svg>
               </span>
-              <a class="dl-btn" href="https://github.com/Thecodercomau/Pladio/releases/download/v1.2.0/Pladio-v1.2.0-windows-x64-setup.exe" download>
+              <a class="dl-btn" href="https://github.com/Thecodercomau/Pladio/releases/download/v1.2.1/Pladio-v1.2.1-windows-x64-setup.exe" download>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/></svg>
-              Download v1.2.0
+              Download v1.2.1
             </a>
             </div>
             <h3>Windows</h3>
@@ -405,12 +400,7 @@
     <div class="wrap">
       <a class="wordmark" href="/" aria-label="Pladio home">
         <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true">
-          <defs>
-            <linearGradient id="lg-f" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#e53935"/><stop offset="1" stop-color="#ff6b63"/>
-            </linearGradient>
-          </defs>
-          <rect width="40" height="40" rx="11" fill="url(#lg-f)"/>
+          <rect width="40" height="40" rx="11" fill="#000"/>
           <path d="M16 12.5 27 20 16 27.5Z" fill="#fff"/>
         </svg>
         Pladio
