@@ -26,13 +26,13 @@ class WebShareTest {
     private val extensionPrivate = PairingCrypto.decode("Hx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8")
     private val phonePrivate = ByteArray(32) { 0x2e }
     private val phonePublic = PairingCrypto.decode("BAObhS22IkCKvlihjA8FZjGmykss_uwZiq4lAXytCdTo4gi2FuDcV3Wl2EB3XTja_UZ22jQQAhXovoV77SukrDA")
-    private val packet = PairingCrypto.decode("AAECAwQFBgcICQoL9IFTbjdwCa2uB2cP0NdrBfDh8Fa786PIOf-cfDoGDfN8UpSFnOP49TxUCF2udYz91gmSprhG_CAOce1Ea4O4ncck83sdR0Przc1Gjg")
+    private val packet = PairingCrypto.decode("GjgVnzmrkQ2FW-tC81UY67xKiwcLJcAugS8yTkGf4Am7zJzP1dsE47Qa9I9ubxrL4PwSQl0FsuHkQdFQrR-ECHFXwSlSwJZ0qUk32CRbT63YICB0az_j9A")
 
     private fun hex(b: ByteArray) = b.joinToString("") { "%02x".format(it) }
 
     @Test fun thePhoneAgreesTheSameKeyAsTheExtension() {
         val key = ShareCrypto.sharedKey(ShareCrypto.privateKey(phonePrivate), extensionPublic, extensionPublic, phonePublic)
-        assertEquals("043d0a13558e8f8cc2e2d388fa401d2b143b427b0b6bc13e304ebd837d87d1b4", hex(key))
+        assertEquals("e12a617f3e7f8f82a427ff361270973388cbd62df0e87a14c020eac3579e7b92", hex(key))
         assertEquals("""{"discord":{"token":"mfa.TestTokenOnly_notReal-1234567890"}}""", String(ShareCrypto.open(key, packet, "extras")))
         assertTrue(runCatching { ShareCrypto.open(key, packet, "ack") }.isFailure)
         // The other way round, as the extension would.
