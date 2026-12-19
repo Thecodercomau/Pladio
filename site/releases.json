@@ -11,32 +11,32 @@
     "assets": [
       {
         "name": "Pladio-v1.2.1-arm64-v8a.apk",
-        "size": 0,
+        "size": 38350354,
         "browser_download_url": "https://github.com/Thecodercomau/Pladio/releases/download/v1.2.1/Pladio-v1.2.1-arm64-v8a.apk"
       },
       {
         "name": "Pladio-v1.2.1-armeabi-v7a.apk",
-        "size": 0,
+        "size": 34186312,
         "browser_download_url": "https://github.com/Thecodercomau/Pladio/releases/download/v1.2.1/Pladio-v1.2.1-armeabi-v7a.apk"
       },
       {
         "name": "Pladio-v1.2.1-x86_64.apk",
-        "size": 0,
+        "size": 41316013,
         "browser_download_url": "https://github.com/Thecodercomau/Pladio/releases/download/v1.2.1/Pladio-v1.2.1-x86_64.apk"
       },
       {
         "name": "Pladio-v1.2.1-universal.apk",
-        "size": 0,
+        "size": 84620516,
         "browser_download_url": "https://github.com/Thecodercomau/Pladio/releases/download/v1.2.1/Pladio-v1.2.1-universal.apk"
       },
       {
         "name": "Pladio-v1.2.1-windows-x64.msi",
-        "size": 0,
+        "size": 196387184,
         "browser_download_url": "https://github.com/Thecodercomau/Pladio/releases/download/v1.2.1/Pladio-v1.2.1-windows-x64.msi"
       },
       {
         "name": "Pladio-v1.2.1-windows-x64-setup.exe",
-        "size": 0,
+        "size": 196964352,
         "browser_download_url": "https://github.com/Thecodercomau/Pladio/releases/download/v1.2.1/Pladio-v1.2.1-windows-x64-setup.exe"
       }
     ]
